@@ -22,7 +22,7 @@ import SignInCentered from "views/auth/signIn";
 const routes = [
   {
     name: "Main Dashboard",
-    layout: "/admin",
+    layout: "/dashboard",
     path: "/default",
     icon: <Icon as={MdHome} width='20px' height='20px' color='inherit' />,
     component: MainDashboard,
@@ -51,7 +51,7 @@ const routes = [
   },
   {
     name: "Profile",
-    layout: "/admin",
+    layout: "/user",
     path: "/profile",
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,
