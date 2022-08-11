@@ -53,6 +53,7 @@ export default function ColumnsTable(props) {
 
   const textColor = useColorModeValue("secondaryGray.900", "white");
   const borderColor = useColorModeValue("gray.200", "whiteAlpha.100");
+  console.log(headerGroups)
   return (
     <Card
       direction='column'

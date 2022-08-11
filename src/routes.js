@@ -22,15 +22,15 @@ import SignInCentered from "views/auth/signIn";
 const routes = [
   {
     name: "Main Dashboard",
-    layout: "/dashboard",
-    path: "/default",
+    layout: "/admin",
+    path: "/dashboard",
     icon: <Icon as={MdHome} width='20px' height='20px' color='inherit' />,
     component: MainDashboard,
   },
   {
-    name: "NFT Marketplace",
+    name: "Users",
     layout: "/admin",
-    path: "/nft-marketplace",
+    path: "/users",
     icon: (
       <Icon
         as={MdOutlineShoppingCart}
@@ -43,25 +43,18 @@ const routes = [
     secondary: true,
   },
   {
-    name: "Data Tables",
+    name: "Funds",
     layout: "/admin",
     icon: <Icon as={MdBarChart} width='20px' height='20px' color='inherit' />,
-    path: "/data-tables",
+    path: "/funds",
     component: DataTables,
   },
   {
     name: "Profile",
-    layout: "/user",
+    layout: "/admin",
     path: "/profile",
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,
-  },
-  {
-    name: "Sign In",
-    layout: "/auth",
-    path: "/sign-in",
-    icon: <Icon as={MdLock} width='20px' height='20px' color='inherit' />,
-    component: SignInCentered,
   },
   {
     name: "RTL Admin",
@@ -70,6 +63,7 @@ const routes = [
     icon: <Icon as={MdHome} width='20px' height='20px' color='inherit' />,
     component: RTL,
   },
+  
 ];
 
 export default routes;

@@ -1,31 +1,49 @@
-import React from 'react'
-import ReactDOM from "react-dom";
+import React, {useEffect} from 'react'
 import "assets/css/App.css";
-import { HashRouter, Route, Switch, Redirect, BrowserRouter } from "react-router-dom";
-import AuthLayout from "layouts/auth";
-import AdminLayout from "layouts/admin";
-import RTLLayout from "layouts/rtl";
-import { ChakraProvider } from "@chakra-ui/react";
+import {BrowserRouter} from "react-router-dom";
+
+
+import {ChakraProvider} from "@chakra-ui/react";
 import theme from "theme/theme";
-import MainDashboard from "views/admin/default";
-import SignIn from 'views/auth/signIn';
+import {useDispatch, useSelector} from "react-redux";
+
+import axios from 'axios'
+import {init} from "utils/Socket";
+import {Routes} from 'components/routes';
+import {status} from 'actions/auth/auth';
+
+
 
 
 export const App = () => {
-  return (
-	<ChakraProvider theme={theme}>
-      <BrowserRouter>
-        <Switch>
-		<Route exact path={`/`} component={SignIn} />
-		<Route path={`/user`} component={AdminLayout} />
-          {/* <Route path={`/auth`} component={AuthLayout} />
-          <Route path={`/admin`} component={AdminLayout} />
-          <Route path={`/rtl`} component={RTLLayout} />
-          <Redirect from='/' to='/admin' /> */}
-        </Switch>
-      </BrowserRouter>
-  </ChakraProvider>
-  )
+	const {user} = useSelector(s => s.Auth);
+	const dispatch = useDispatch();
+
+
+
+
+
+	useEffect(() => {
+		axios.defaults.withCredentials = true;
+		axios.defaults.baseURL = process.env.REACT_APP_BASE_URL
+		let skt = init();
+		skt.on("userConnected", (msg) => {
+		});
+		dispatch(status())
+		if(user){
+			setInterval(() =>{
+				dispatch(status())
+			},60000)
+		}
+	}, [user])
+	return (
+		<ChakraProvider theme={theme}>
+			
+					<BrowserRouter>
+						<Routes/>
+					</BrowserRouter>
+		</ChakraProvider>
+	)
 }
 
 export default App;

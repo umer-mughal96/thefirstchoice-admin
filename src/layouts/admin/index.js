@@ -10,6 +10,7 @@ import {Redirect, Route, Switch} from "react-router-dom";
 import routes from "routes.js";
 import MainDashboard from "views/admin/default";
 import Profile  from 'views/admin/profile'
+import Users from "views/admin/users";
 // Custom Chakra theme
 export default function Dashboard(props) {
 	const {...rest} = props;
@@ -155,13 +156,12 @@ export default function Dashboard(props) {
 						minH='100vh'
 						pt='50px'>
 						<Route
-							path="/user"
+							path="/admin"
 							render={({match: {url}}) => (
 								<>
 									<Route path={`${url}/dashboard`} component={MainDashboard} exact />
 									<Route path={`${url}/profile`} component={Profile} />
-									{/* <Route path={`${url}/home`} component={Dashboard} />
-									<Route path={`${url}/users`} component={UserPage} /> */}
+									<Route path={`${url}/users`} component={Users} />
 								</>
 							)}
 						/>
