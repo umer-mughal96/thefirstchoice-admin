@@ -29,12 +29,12 @@ export const App = () => {
 		let skt = init();
 		skt.on("userConnected", (msg) => {
 		});
-		// dispatch(status())
-		// if(user){
-		// 	setInterval(() =>{
-		// 		dispatch(status())
-		// 	},60000)
-		// }
+		dispatch(status())
+		if(user){
+			setInterval(() =>{
+				dispatch(status())
+			},60000)
+		}
 	}, [user])
 	return (
 		<ChakraProvider theme={theme}>
