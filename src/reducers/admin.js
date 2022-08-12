@@ -1,33 +1,37 @@
-import * as adminConstants from '../actions/admin/constants';
+import {GET_USERS_SUCCESS} from "actions/admin/constants";
+import {GET_USERS_REQUEST} from "actions/admin/constants";
+import {GET_USERS_FAILED} from "actions/admin/constants";
+
 
 
 const iniitialState = {
 	loading: false,
-	userAccount: null,
+	allUsers: null,
 	error: null
 };
 
 
-export const Auth = (state = iniitialState, action) => {
+export const Admin = (state = iniitialState, action) => {
 	const {type, payload} = action;
 	switch (type) {
-		case adminConstants.GET_USER_REQUEST:
+		case GET_USERS_REQUEST:
 			return {
 				...state,
 				loading: true
 			}
-		case adminConstants.GET_USER_REQUEST:
+		case GET_USERS_SUCCESS:
 			return {
 				...state,
-				userAccount: payload,
+				allUsers: payload.users,
 				loading: false
 			}
-		case adminConstants.GET_USER_FAILED:
+		case GET_USERS_FAILED:
 			return {
 				...state,
 				loading: false,
 				error: payload
 			}
+
 
 		default:
 			return state;

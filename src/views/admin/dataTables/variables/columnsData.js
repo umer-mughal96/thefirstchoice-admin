@@ -57,19 +57,19 @@ export const columnsDataColumns = [
 
 export const columnsDataComplex = [
   {
-    Header: "NAME",
-    accessor: "name",
+    Header: "USERNAME",
+    accessor: "username",
   },
   {
-    Header: "STATUS",
-    accessor: "status",
+    Header: "ACC STATUS",
+    accessor: "activated",
   },
   {
     Header: "DATE",
-    accessor: "date",
+    accessor: "createdAt",
   },
   {
-    Header: "PROGRESS",
-    accessor: "progress",
+    Header: "MEMBERSHIP",
+    accessor: "membershipId",
   },
 ];

@@ -30,7 +30,7 @@ const routes = [
   {
     name: "Users",
     layout: "/admin",
-    path: "/users",
+    path: "/users?limit=5&skip=0",
     icon: (
       <Icon
         as={MdOutlineShoppingCart}

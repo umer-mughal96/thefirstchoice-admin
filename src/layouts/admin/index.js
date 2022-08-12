@@ -11,6 +11,7 @@ import routes from "routes.js";
 import MainDashboard from "views/admin/default";
 import Profile  from 'views/admin/profile'
 import Users from "views/admin/users";
+import DetailUser from "views/admin/users/detailuser";
 // Custom Chakra theme
 export default function Dashboard(props) {
 	const {...rest} = props;
@@ -162,6 +163,7 @@ export default function Dashboard(props) {
 									<Route path={`${url}/dashboard`} component={MainDashboard} exact />
 									<Route path={`${url}/profile`} component={Profile} />
 									<Route path={`${url}/users`} component={Users} />
+									<Route path={`${url}/user/:username`} component={DetailUser} />
 								</>
 							)}
 						/>

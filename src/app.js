@@ -18,14 +18,14 @@ import {status} from 'actions/auth/auth';
 export const App = () => {
 	const {user} = useSelector(s => s.Auth);
 	const dispatch = useDispatch();
-
+	axios.defaults.withCredentials = true;
+	axios.defaults.baseURL = process.env.REACT_APP_BASE_URL
 
 
 
 
 	useEffect(() => {
-		axios.defaults.withCredentials = true;
-		axios.defaults.baseURL = process.env.REACT_APP_BASE_URL
+
 		let skt = init();
 		skt.on("userConnected", (msg) => {
 		});

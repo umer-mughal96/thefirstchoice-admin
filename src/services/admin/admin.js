@@ -1,4 +1,4 @@
 import axios from 'axios'
 
 
-export const getAllUsersAccountsService = () =>  axios.get(`/api/v1/user/all`)
+export const getAllUsersAccountsService = (query) =>  axios.get(`/api/v1/user/all${query}`)
