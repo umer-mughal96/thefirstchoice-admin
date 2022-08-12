@@ -69,7 +69,7 @@ export default function ColumnsTable(props) {
 					lineHeight='100%'>
 					Complex Table
 				</Text>
-				<Menu />
+				<Menu removeQuery={props.removeQuery} addQuery={props.addQuery}/>
 			</Flex>
 			<Table {...getTableProps()} variant='simple' color='gray.500' mb='24px'>
 				<Thead>

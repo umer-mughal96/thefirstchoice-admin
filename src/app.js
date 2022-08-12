@@ -29,8 +29,9 @@ export const App = () => {
 		let skt = init();
 		skt.on("userConnected", (msg) => {
 		});
-		dispatch(status())
+		// dispatch(status())
 		if(user){
+			// dispatch(status())
 			setInterval(() =>{
 				dispatch(status())
 			},60000)

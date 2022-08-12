@@ -40,15 +40,18 @@ const Users = () => {
     });
   };
 
-
   useEffect(() => {
-    
-	if(location.search){
-		dispatch(getAllUsersAccounts(location.search ? location.search : `?limit=${limit}&skip=0&activated=true`));
-	}else{
-		// history.push(`/admin/users?limit=${limit}&skip=0&activated=true`)
-
-	}
+    if (location.search) {
+      dispatch(
+        getAllUsersAccounts(
+          location.search
+            ? location.search
+            : `?limit=${limit}&skip=0&activated=true`
+        )
+      );
+    } else {
+      // history.push(`/admin/users?limit=${limit}&skip=0&activated=true`)
+    }
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -56,21 +59,20 @@ const Users = () => {
   };
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
-      <Button onClick={() => addQuery("activated", "true")}>Activated True</Button>
-      <Button onClick={() => removeQuery("activated")}>Remove Activated</Button>
-      <Button onClick={() => addQuery("username", "umerfarooq")}>
-        Add Username
-      </Button>
-      <Button onClick={() => removeQuery("username")}>Remove Username</Button>
+      {allUsers && (
+        <Fragment>
+          <ComplexTable
+            columnsData={columnsDataComplex}
+            tableData={allUsers}
+            addQuery={addQuery}
+            removeQuery={removeQuery}
+          />
+        </Fragment>
+      )}
       <PaginatedItems
         itemsPerPage={5}
         handlePageClickForApi={handlePageClick}
       />
-      {allUsers && (
-        <Fragment>
-          <ComplexTable columnsData={columnsDataComplex} tableData={allUsers} />
-        </Fragment>
-      )}
     </VStack>
   );
 };
