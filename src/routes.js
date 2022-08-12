@@ -24,13 +24,15 @@ const routes = [
     name: "Main Dashboard",
     layout: "/admin",
     path: "/dashboard",
+	query: '',
     icon: <Icon as={MdHome} width='20px' height='20px' color='inherit' />,
     component: MainDashboard,
   },
   {
     name: "Users",
     layout: "/admin",
-    path: "/users?limit=5&skip=0",
+    path: "/users",
+	query: '?limit=5&skip=0',
     icon: (
       <Icon
         as={MdOutlineShoppingCart}
@@ -45,6 +47,7 @@ const routes = [
   {
     name: "Funds",
     layout: "/admin",
+	query: '',
     icon: <Icon as={MdBarChart} width='20px' height='20px' color='inherit' />,
     path: "/funds",
     component: DataTables,
@@ -53,6 +56,7 @@ const routes = [
     name: "Profile",
     layout: "/admin",
     path: "/profile",
+	query: '',
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,
   },
@@ -60,6 +64,7 @@ const routes = [
     name: "RTL Admin",
     layout: "/rtl",
     path: "/rtl-default",
+	query: '',
     icon: <Icon as={MdHome} width='20px' height='20px' color='inherit' />,
     component: RTL,
   },

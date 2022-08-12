@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import ReactDOM from 'react-dom';
+import './pagination.css'
 import ReactPaginate from 'react-paginate';
 
 const items = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
-function PaginatedItems({ itemsPerPage, handlePageClickForApi }) {
+function PaginatedItems({ itemsPerPage, handlePageClickForApi , itemsCount }) {
   // We start with an empty list of items.
   const [currentItems, setCurrentItems] = useState(null);
   const [pageCount, setPageCount] = useState(0);
@@ -17,12 +17,12 @@ function PaginatedItems({ itemsPerPage, handlePageClickForApi }) {
     const endOffset = itemOffset + itemsPerPage;
     console.log(`Loading items from ${itemOffset} to ${endOffset}`);
     setCurrentItems(items.slice(itemOffset, endOffset));
-    setPageCount(Math.ceil(items.length / itemsPerPage));
+    setPageCount(Math.ceil(itemsCount / itemsPerPage));
   }, [itemOffset, itemsPerPage]);
 
   // Invoke when user click to request another page.
   const handlePageClick = (event) => {
-    const newOffset = (event.selected * itemsPerPage) % items.length;
+    const newOffset = (event.selected * itemsPerPage) % itemsCount;
     console.log(
       `User requested page number ${event.selected}, which is offset ${newOffset}`
     );

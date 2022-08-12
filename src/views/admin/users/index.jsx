@@ -1,26 +1,23 @@
 import { Box, Button, HStack, VStack } from "@chakra-ui/react";
 import React, { Fragment, useEffect } from "react";
-import ComplexTable from "views/admin/dataTables/components/ComplexTable";
-import { columnsDataComplex } from "views/admin/dataTables/variables/columnsData";
-import tableDataComplex from "views/admin/dataTables/variables/tableDataComplex.json";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllUsersAccounts } from "actions/admin/admin";
 import { useHistory, useLocation } from "react-router-dom";
 import PaginatedItems from "components/pagination";
 import { useState } from "react";
+import UsersTable from "components/userstable";
+import {usersColumnData} from "../dataTables/variables/columnsData";
 
 const Users = () => {
   const dispatch = useDispatch();
-  const { allUsers } = useSelector((s) => s.Admin);
+  const { users } = useSelector((s) => s.Admin);
   const history = useHistory();
   const location = useLocation();
   const [limit, pageLimit] = useState(5);
 
   const addQuery = (key, value) => {
     let pathname = location.pathname;
-    // returns path: '/app/books'
     let searchParams = new URLSearchParams(location.search);
-    // returns the existing query string: '?type=fiction&author=fahid'
     searchParams.set(key, value);
     history.push({
       pathname: pathname,
@@ -30,9 +27,7 @@ const Users = () => {
 
   const removeQuery = (key) => {
     let pathname = location.pathname;
-    // returns path: '/app/books'
     let searchParams = new URLSearchParams(location.search);
-    // returns the existing query string: '?type=fiction&author=fahid'
     searchParams.delete(key);
     history.push({
       pathname: pathname,
@@ -41,17 +36,11 @@ const Users = () => {
   };
 
   useEffect(() => {
-    if (location.search) {
-      dispatch(
-        getAllUsersAccounts(
-          location.search
-            ? location.search
-            : `?limit=${limit}&skip=0&activated=true`
-        )
-      );
-    } else {
-      // history.push(`/admin/users?limit=${limit}&skip=0&activated=true`)
-    }
+    dispatch(
+      getAllUsersAccounts(
+        location.search ? location.search : `?limit=${limit}&skip=0`
+      )
+    );
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -59,20 +48,21 @@ const Users = () => {
   };
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
-      {allUsers && (
+      {users?.users.length > 0 && (
         <Fragment>
-          <ComplexTable
-            columnsData={columnsDataComplex}
-            tableData={allUsers}
+          <UsersTable
+            columnsData={usersColumnData}
+            tableData={users.users}
             addQuery={addQuery}
             removeQuery={removeQuery}
           />
+          <PaginatedItems
+            itemsPerPage={limit}
+            handlePageClickForApi={handlePageClick}
+            itemsCount={users.pagination.total}
+          />
         </Fragment>
       )}
-      <PaginatedItems
-        itemsPerPage={5}
-        handlePageClickForApi={handlePageClick}
-      />
     </VStack>
   );
 };

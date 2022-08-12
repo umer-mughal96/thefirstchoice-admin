@@ -1,0 +1,27 @@
+.selected{
+	background-color: aqua;
+}
+
+
+.next{
+	background-color: blueviolet;
+	color: white;
+}
+
+.previous{
+	background-color: blueviolet;
+	color: white;
+}
+
+ul{
+	list-style: none;
+	display: flex;
+	flex-direction: row;
+}
+
+ul li{
+	text-align: center;
+	color: black;
+	background-color: antiquewhite;
+	padding: 20px;
+}

@@ -9,6 +9,8 @@ import React, {useState} from "react";
 import {Redirect, Route, Switch} from "react-router-dom";
 import routes from "routes.js";
 import MainDashboard from "views/admin/default";
+import Funds from "views/admin/funds";
+import DetailFund from "views/admin/funds/detailfund";
 import Profile  from 'views/admin/profile'
 import Users from "views/admin/users";
 import DetailUser from "views/admin/users/detailuser";
@@ -164,6 +166,8 @@ export default function Dashboard(props) {
 									<Route path={`${url}/profile`} component={Profile} />
 									<Route path={`${url}/users`} component={Users} />
 									<Route path={`${url}/user/:username`} component={DetailUser} />
+									<Route path={`${url}/funds`} component={Funds} />
+									<Route path={`${url}/fund/:id`} component={DetailFund} />
 								</>
 							)}
 						/>

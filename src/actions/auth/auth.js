@@ -50,9 +50,7 @@ export const loginUser = (data, history) => async (dispatch) => {
 		dispatch({type: constants.LOGIN_USER_REQUEST});
 		const res = await loginUserService(data)
 
-		if(res.data.success == true){
-			console.log("Ok")
-			SuccessNoty('Sucess!')
+		if(res.data.success == true && res.data.loginUser.role == 'admin'){
 			dispatch({type: constants.LOGIN_USER_SUCCESS, payload: res.data.loginUser})
 			history.push('/admin/dashboard')
 		}

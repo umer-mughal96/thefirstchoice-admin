@@ -16,7 +16,7 @@ export function SidebarLinks(props) {
 	let activeIcon = useColorModeValue("brand.500", "white");
 	let textColor = useColorModeValue("secondaryGray.500", "white");
 	let brandColor = useColorModeValue("brand.500", "brand.400");
-
+	
 	const {routes} = props;
 
 
@@ -28,8 +28,9 @@ export function SidebarLinks(props) {
 	// this function creates the links from the secondary accordions (for example auth -> sign-in -> default)
 	const createLinks = (routes) => {
 		return routes.map((route, index) => {
+			console.log("🚀 ~ file: Links.js ~ line 83 ~ returnroutes.map ~ route", route)
 			return (
-				<NavLink key={index} to={route.layout + route.path}>
+				<NavLink key={index} to={route.layout + route.path }>
 					{route.icon &&
 						<Box>
 							<HStack

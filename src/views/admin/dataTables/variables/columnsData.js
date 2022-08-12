@@ -73,3 +73,46 @@ export const columnsDataComplex = [
     accessor: "membershipId",
   },
 ];
+
+
+
+
+
+export const usersColumnData = [
+  {
+    Header: "USERNAME",
+    accessor: "username",
+  },
+  {
+    Header: "ACC STATUS",
+    accessor: "activated",
+  },
+  {
+    Header: "DATE",
+    accessor: "createdAt",
+  },
+  {
+    Header: "MEMBERSHIP",
+    accessor: "membershipId",
+  },
+];
+
+
+export const fundsColumnData = [
+	{
+	  Header: "USERNAME",
+	  accessor: "userId.username",
+	},
+	{
+	  Header: "FUND STATUS",
+	  accessor: "status",
+	},
+	{
+	  Header: "DATE",
+	  accessor: "createdAt",
+	},
+	{
+	  Header: "TRANSACTION",
+	  accessor: "transactionId",
+	},
+  ];
