@@ -28,7 +28,6 @@ export function SidebarLinks(props) {
 	// this function creates the links from the secondary accordions (for example auth -> sign-in -> default)
 	const createLinks = (routes) => {
 		return routes.map((route, index) => {
-			console.log("🚀 ~ file: Links.js ~ line 83 ~ returnroutes.map ~ route", route)
 			return (
 				<NavLink key={index} to={route.layout + route.path }>
 					{route.icon &&

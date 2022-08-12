@@ -1,11 +1,19 @@
-.selected{
+.active-page{
 	background-color: aqua;
+	padding: 12px;
 }
 
-
+.inactive-li{
+	background-color: green;
+	padding: 12px;
+}
 .next{
 	background-color: blueviolet;
 	color: white;
+}
+
+.disabled-next{
+	background-color: black
 }
 
 .previous{
@@ -19,9 +27,3 @@ ul{
 	flex-direction: row;
 }
 
-ul li{
-	text-align: center;
-	color: black;
-	background-color: antiquewhite;
-	padding: 20px;
-}

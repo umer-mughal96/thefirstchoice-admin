@@ -101,7 +101,6 @@ export default function UsersTable(props) {
 								{row.cells.map((cell, index) => {
 									let data = "";
 									if (cell.column.Header === "USERNAME") {
-                                        console.log("🚀 ~ file: ComplexTable.js ~ line 103 ~ {row.cells.map ~ cell", cell)
 										data = (
 											<Text color={textColor} fontSize='sm' fontWeight='700' onClick={() => history.push(`/admin/user/${cell.value}`)} >
 												{cell.value}

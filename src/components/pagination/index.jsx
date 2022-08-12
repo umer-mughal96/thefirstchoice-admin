@@ -41,6 +41,9 @@ function PaginatedItems({ itemsPerPage, handlePageClickForApi , itemsCount }) {
         pageCount={pageCount}
         previousLabel="< previous"
         renderOnZeroPageCount={null}
+		disabledClassName={'disabled-next'}
+		activeLinkClassName={'active-page'}
+		pageClassName={'inactive-li'}
       />
     </>
   );
