@@ -4,7 +4,7 @@ let skt;
 
 
 export const init = () => {
-    skt = io("http://localhost:8000")
+    skt = io(process.env.REACT_APP_BASE_URL)
     return skt;
 }
 
