@@ -7,6 +7,7 @@ import Sidebar from "components/sidebar/Sidebar.js";
 import {SidebarContext} from "contexts/SidebarContext";
 import React, {useState} from "react";
 import {Redirect, Route, Switch} from "react-router-dom";
+import {useLocation} from "react-router-dom/cjs/react-router-dom";
 import routes from "routes.js";
 import MainDashboard from "views/admin/default";
 import Funds from "views/admin/funds";
@@ -14,18 +15,20 @@ import DetailFund from "views/admin/funds/detailfund";
 import Profile  from 'views/admin/profile'
 import Users from "views/admin/users";
 import DetailUser from "views/admin/users/detailuser";
+
 // Custom Chakra theme
 export default function Dashboard(props) {
 	const {...rest} = props;
 	// states and functions
 	const [fixed] = useState(false);
 	const [toggleSidebar, setToggleSidebar] = useState(false);
+	const location = useLocation();
 	// functions for changing the states from components
 	const getRoute = () => {
 		return window.location.pathname !== "/admin/full-screen-maps";
 	};
 	const getActiveRoute = (routes) => {
-		let activeRoute = "Default Brand Text";
+		let activeRoute = "User Details";
 		for (let i = 0; i < routes.length; i++) {
 			if (routes[i].collapse) {
 				let collapseActiveRoute = getActiveRoute(routes[i].items);
@@ -45,6 +48,13 @@ export default function Dashboard(props) {
 				}
 			}
 		}
+		if(location.pathname.includes('user/')){
+			return 'User Details'
+		}
+		if(location.pathname.includes('fund/')){
+			return 'Fund Details'
+		}
+
 		return activeRoute;
 	};
 	const getActiveNavbar = (routes) => {
@@ -68,6 +78,7 @@ export default function Dashboard(props) {
 				}
 			}
 		}
+		
 		return activeNavbar;
 	};
 	const getActiveNavbarText = (routes) => {

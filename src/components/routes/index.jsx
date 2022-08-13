@@ -9,13 +9,13 @@ import Private from "utils/Private";
 import {useSelector} from "react-redux";
 
 export const Routes = () => {
-	const {user} = useSelector(s => s.Auth);
+	const {isLoggedIn} = useSelector(s => s.Auth);
 	return (
     <Switch>
       <Route
         exact
         path="/"
-        render={() => (user ? <Redirect to="/admin/dashboard" /> : <SignIn />)}
+        render={() => (isLoggedIn ? <Redirect to="/admin/dashboard" /> : <SignIn />)}
       />
       <Private path={`/admin`} component={AdminLayout} />
     </Switch>

@@ -35,13 +35,13 @@ function PaginatedItems({ itemsPerPage, handlePageClickForApi , itemsCount }) {
       {/* <Items currentItems={currentItems} /> */}
       <ReactPaginate
         breakLabel="..."
-        nextLabel="next >"
+        nextLabel=">"
         onPageChange={handlePageClick}
         pageRangeDisplayed={5}
         pageCount={pageCount}
-        previousLabel="< previous"
+        previousLabel="<"
         renderOnZeroPageCount={null}
-		disabledClassName={'disabled-next'}
+		disabledClassName={'disabled-next-previous'}
 		activeLinkClassName={'active-page'}
 		pageClassName={'inactive-li'}
       />

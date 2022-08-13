@@ -3,6 +3,9 @@ import {SuccessNoty, ErrorNoty} from "utils/notifications";
 import {getUserAccountService} from "services/admin/admin";
 import {getAllUsersAccountsService} from "services/admin/admin";
 import {getAllUsersFundsService} from "services/admin/admin";
+import {getUserAllDetailsService} from "services/admin/admin";
+import {blockUserService} from "services/admin/admin";
+import {unBlockUserService} from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -36,5 +39,54 @@ export const getAllUsersFunds = (query) => async (dispatch) => {
 	} catch (err) {
 		ErrorNoty(err?.response?.data?.msg)
 		dispatch({type: constants.GET_USERS_FUNDS_FAILED})
+	}
+};
+
+
+export const getUserAllDetail = (username) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_USER_ALL_DETAILS_REQUEST});
+		const query = `?username=${username}`
+		const res = await getUserAllDetailsService(query)
+
+
+		if (res.data.success == true) {
+			dispatch({type: constants.GET_USER_ALL_DETAILS_SUCCESS, payload: res.data.details})
+		}
+	} catch (err) {
+		ErrorNoty(err?.response?.data?.msg)
+		dispatch({type: constants.GET_USER_ALL_DETAILS_FAILED})
+	}
+};
+
+
+
+export const blockUser = (id) => async (dispatch) => {
+	try {
+		const obj ={
+			userId: id
+		}
+		const res = await blockUserService(obj)
+		if (res.data.success == true) {
+			dispatch({type: constants.BLOCK_USER_SUCCESS, payload: id})
+		}
+	} catch (err) {
+		ErrorNoty(err?.response?.data?.msg)
+		dispatch({type: constants.BLOCK_USER_FAILED})
+	}
+};
+
+export const unBlockUser = (id) => async (dispatch) => {
+	try {
+		const obj ={
+			userId: id
+		}
+		const res = await unBlockUserService(obj)
+		if (res.data.success == true) {
+			dispatch({type: constants.UNBLOCK_USER_SUCCESS, payload: id})
+		}
+	} catch (err) {
+		ErrorNoty(err?.response?.data?.msg)
+		dispatch({type: constants.UNBLOCK_USER_FAILED})
 	}
 };

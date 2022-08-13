@@ -1,25 +1,3 @@
-/* eslint-disable */
-/*!
-  _   _  ___  ____  ___ ________  _   _   _   _ ___   
- | | | |/ _ \|  _ \|_ _|__  / _ \| \ | | | | | |_ _| 
- | |_| | | | | |_) || |  / / | | |  \| | | | | || | 
- |  _  | |_| |  _ < | | / /| |_| | |\  | | |_| || |
- |_| |_|\___/|_| \_\___/____\___/|_| \_|  \___/|___|
-                                                                                                                                                                                                                                                                                                                                       
-=========================================================
-* Horizon UI - v1.1.0
-=========================================================
-
-* Product Page: https://www.horizon-ui.com/
-* Copyright 2022 Horizon UI (https://www.horizon-ui.com/)
-
-* Designed and Coded by Simmmple
-
-=========================================================
-
-* The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-*/
 
 import React from "react";
 import { NavLink, useHistory, withRouter } from "react-router-dom";
@@ -48,7 +26,7 @@ import { FcGoogle } from "react-icons/fc";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { RiEyeCloseLine } from "react-icons/ri";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { loginUserService } from "services/auth/auth";
 import { loginUser } from "actions/auth/auth";
 
@@ -82,6 +60,7 @@ function SignIn({history}) {
   };
 
   const dispatch = useDispatch();
+  const {loading} = useSelector(s => s.Auth)
 
   const submitHandler = () => {
     let signInObject;
@@ -257,6 +236,9 @@ function SignIn({history}) {
               h="50"
               mb="24px"
               onClick={submitHandler}
+			  isLoading={loading}
+			  loadingText='Logging In ...'
+			  colorScheme='teal'
             >
               Sign In
             </Button>

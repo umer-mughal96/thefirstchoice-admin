@@ -11,12 +11,13 @@ import axios from 'axios'
 import {init} from "utils/Socket";
 import {Routes} from 'components/routes';
 import {status} from 'actions/auth/auth';
+import {getMe} from 'actions/auth/auth';
 
 
 
 
 export const App = () => {
-	const {user} = useSelector(s => s.Auth);
+	const {isLoggedIn} = useSelector(s => s.Auth);
 	const dispatch = useDispatch();
 	axios.defaults.withCredentials = true;
 	axios.defaults.baseURL = process.env.REACT_APP_BASE_URL
@@ -26,16 +27,18 @@ export const App = () => {
 
 	useEffect(() => {
 
-		let skt = init();
-		skt.on("userConnected", (msg) => {
-		});
-		dispatch(status())
-		if(user){
-			setInterval(() =>{
-				dispatch(status())
-			},60000)
+		// let skt = init();
+		// skt.on("userConnected", (msg) => {
+		// });
+
+		if(isLoggedIn){
+			dispatch(getMe())
+			// dispatch(status())
+			// setInterval(() =>{
+			// 	dispatch(status())
+			// },60000)
 		}
-	}, [user])
+	}, [isLoggedIn])
 	return (
 		<ChakraProvider theme={theme}>
 			

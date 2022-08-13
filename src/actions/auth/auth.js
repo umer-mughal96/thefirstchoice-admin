@@ -8,6 +8,7 @@ import {SuccessNoty, ErrorNoty} from "utils/notifications";
 import {activateAccountService} from "services/auth/auth";
 import {checkUserStatus} from "services/auth/auth";
 import {logoutService} from "services/auth/auth";
+import {getMeService} from "services/auth/auth";
 
 export const logoutUser = (history) => async (dispatch) => {
 	try {
@@ -25,22 +26,18 @@ export const logoutUser = (history) => async (dispatch) => {
 	}
 };
 
-export const registerUser = (data, history) => async (dispatch) => {
+export const getMe = (history) => async (dispatch) => {
 	try {
-		dispatch({type: constants.REGISTER_USER_REQUEST});
-		const res = await registerUserService(data)
-
+		dispatch({type: constants.GET_ME_REQUEST});
+		const res = await getMeService();
 		if (res.data.success == true) {
-			SuccessNoty(res.data)
-			console.log('first')
-			dispatch({type: constants.REGISTER_USER_SUCCESS, payload: res.data})
-			history.push('/activate')
+			dispatch({type: constants.GET_ME_SUCCESS, payload: res.data.user})
 		}
 
 
 	} catch (err) {
-		ErrorNoty(err?.response?.data?.msg)
-		dispatch({type: constants.REGISTER_USER_FAILED})
+		history.push('/signin')
+		dispatch({type: constants.GET_ME_FAILED})
 	}
 };
 
@@ -49,8 +46,8 @@ export const loginUser = (data, history) => async (dispatch) => {
 		dispatch({type: constants.LOGIN_USER_REQUEST});
 		const res = await loginUserService(data)
 
-		if (res.data.success == true && res.data.loginUser.role == 'admin') {
-			dispatch({type: constants.LOGIN_USER_SUCCESS, payload: res.data.loginUser})
+		if (res.data.success == true && res.data.activated && !res.data.blocked ) {
+			dispatch({type: constants.LOGIN_USER_SUCCESS})
 			history.push('/admin/dashboard')
 		}
 	} catch (err) {
@@ -69,42 +66,8 @@ export const status = () => async (dispatch) => {
 		}
 	} catch (err) {
 		dispatch({type: constants.USER_SESSION_FAILED, })
-
 	}
 };
-
-
-export const userRecovery = (data, history) => async (dispatch) => {
-	try {
-		dispatch({type: constants.RECOVERY_USER_REQUEST});
-		const res = await recoveryUserService(data)
-		if (res.data.success == true) {
-			console.log('first')
-			dispatch({type: constants.RECOVERY_USER_SUCCESS, payload: res.data.loginUser})
-			history.push('/auth/change-password')
-		}
-	} catch (err) {
-		dispatch({type: constants.RECOVERY_USER_FAILED, payload: err})
-	}
-};
-
-
-export const updatePassword = (data, history) => async (dispatch) => {
-	try {
-		dispatch({type: constants.VERIFY_PASSWORD_REQUEST});
-		const res = await updateUserService(data)
-		console.log("🚀 ~ file: auth.js ~ line 27 ~ recoveryUser ~ res", res.data)
-
-		if (res.data.success == true) {
-			console.log('first')
-			dispatch({type: constants.VERIFY_PASSWORD_SUCCESS, payload: res.data.loginUser})
-			history.push('/auth/sign-in')
-		}
-	} catch (err) {
-		dispatch({type: constants.VERIFY_PASSWORD_FAILED, payload: err})
-	}
-};
-
 
 
 export const getAllUsers = () => async (dispatch) => {
@@ -119,14 +82,3 @@ export const getAllUsers = () => async (dispatch) => {
 };
 
 
-export const activateAccount = (token, history) => async (dispatch) => {
-	try {
-		dispatch({type: constants.ACTIVATE_ACCOUNT_REQUEST});
-		const res = await activateAccountService(token)
-		console.log("🚀 ~ file: auth.js ~ line 27 ~ recoveryUser ~ res", res.data)
-		history.push('/auth/sign-in')
-
-	} catch (err) {
-		dispatch({type: constants.ACTIVATE_ACCOUNT_FAILED, payload: err})
-	}
-};

@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 
-export const registerUserService = async (data) => await axios.post('/api/v1/auth/register', data)
+export const getMeService = () => axios.get('/api/v1/auth/me');
 
 export const loginUserService = (data) =>  axios.post('/api/v1/auth/login', data)
 

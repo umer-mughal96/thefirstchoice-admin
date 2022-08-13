@@ -5,14 +5,14 @@ import {useSelector} from 'react-redux';
 import { Route, Redirect } from 'react-router-dom';
 
 const Private = ({ component: Component, ...rest }) => {
-  const {user} = useSelector(s => s.Auth);
+  const {isLoggedIn} = useSelector(s => s.Auth);
   
 
   return (
     <Route
       {...rest}
       render={(props) =>
-         user ? <Component {...props} /> : <Redirect to='/' /> 
+         isLoggedIn ? <Component {...props} /> : <Redirect to='/' /> 
       }
     />
   );
