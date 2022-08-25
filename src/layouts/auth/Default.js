@@ -1,5 +1,5 @@
 // Chakra imports
-import { Box, Flex, Icon, Text } from "@chakra-ui/react";
+import { Box, Flex, Icon, Image, Text } from "@chakra-ui/react";
 import PropTypes from "prop-types";
 import React from "react";
 import Footer from "components/footer/FooterAuth";
@@ -8,6 +8,9 @@ import FixedPlugin from "components/fixedPlugin/FixedPlugin";
 import { NavLink } from "react-router-dom";
 // Assets
 import { FaChevronLeft } from "react-icons/fa";
+import AuthBg from '../../assets/img/dashboards/authBg.jpg'
+import Logo from '../../assets/img/dashboards/logo.png'
+
 
 function AuthIllustration(props) {
   const { children, illustrationBackground } = props;
@@ -30,26 +33,20 @@ function AuthIllustration(props) {
         justifyContent='start'
         direction='column'>
         <NavLink
-          to='/admin'
+          to='/'
           style={() => ({
             width: "fit-content",
-            marginTop: "40px",
+            paddingTop: "40px",
+            backgroundColor: '#0B1437',
+            borderBottomLeftRadius: '40%',
+            borderBottomRightRadius: '40%',
+            boxShadow: '8px 8px 15px #00000029'
           })}>
           <Flex
             align='center'
-            ps={{ base: "25px", lg: "0px" }}
-            pt={{ lg: "0px", xl: "0px" }}
-            w='fit-content'>
-            <Icon
-              as={FaChevronLeft}
-              me='12px'
-              h='13px'
-              w='8px'
-              color='secondaryGray.600'
-            />
-            <Text ms='0px' fontSize='sm' color='secondaryGray.600'>
-              Back to Simmmple
-            </Text>
+            w='140px'
+            >
+            <Image src={Logo} />
           </Flex>
         </NavLink>
         {children}
@@ -61,7 +58,7 @@ function AuthIllustration(props) {
           position='absolute'
           right='0px'>
           <Flex
-            bg={`url(${illustrationBackground})`}
+            bg={`url(${AuthBg})`}
             justify='center'
             align='end'
             w='100%'

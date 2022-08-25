@@ -41,13 +41,32 @@ export const getMe = (history) => async (dispatch) => {
 	}
 };
 
-export const loginUser = (data, history) => async (dispatch) => {
+export const loginUser = (data, history, toast) => async (dispatch) => {
 	try {
 		dispatch({type: constants.LOGIN_USER_REQUEST});
 		const res = await loginUserService(data)
-
-		if (res.data.success == true && res.data.activated && !res.data.blocked ) {
+		console.log('login user', res)
+		if(res.data.role === 'user'){
+			dispatch({type: constants.LOGIN_USER_FAILED})
+			toast({
+				title: 'Access Denied!',
+				description: 'Not Authenticated.',
+				status: 'error',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
+		}
+		if (res.data.role === 'admin' && res.data.success == true && res.data.activated && !res.data.blocked ) {
 			dispatch({type: constants.LOGIN_USER_SUCCESS})
+			toast({
+				title: 'Login Successfully!',
+				description: 'You are successfully logged in.',
+				status: 'success',
+				duration: 3000,
+				isClosable: true,
+				position: 'top'
+			})
 			history.push('/admin/dashboard')
 		}
 	} catch (err) {

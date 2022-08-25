@@ -16,6 +16,7 @@ import {
   InputRightElement,
   Text,
   useColorModeValue,
+  useToast
 } from "@chakra-ui/react";
 // Custom components
 import { HSeparator } from "components/separator/Separator";
@@ -47,6 +48,8 @@ function SignIn({history}) {
     { bg: "secondaryGray.300" },
     { bg: "whiteAlpha.200" }
   );
+
+  const toast = useToast();
   const [show, setShow] = React.useState(false);
   const [dataObj, setDataObj] = useState({
     username: "",
@@ -78,7 +81,7 @@ function SignIn({history}) {
         username: dataObj.username,
       };
     }
-    dispatch(loginUser(signInObject, history));
+    dispatch(loginUser(signInObject, history, toast));
   };
 
   const handleClick = () => setShow(!show);

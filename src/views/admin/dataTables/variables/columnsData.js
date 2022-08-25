@@ -88,6 +88,10 @@ export const usersColumnData = [
     accessor: "activated",
   },
   {
+    Header: "BLOCK STATUS",
+    accessor: "blocked",
+  },
+  {
     Header: "DATE",
     accessor: "createdAt",
   },

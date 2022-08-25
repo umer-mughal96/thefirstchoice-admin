@@ -130,7 +130,35 @@ export default function UsersTable(props) {
 												</Text>
 											</Flex>
 										);
-									} else if (cell.column.Header === "DATE") {
+									}
+									else if (cell.column.Header === "BLOCK STATUS") {
+										data = (
+											<Flex align='center'>
+												<Icon
+													w='24px'
+													h='24px'
+													me='5px'
+													color={
+														cell.value
+															? "red.500"
+															:  
+															"green.500"
+													}
+													as={
+														cell.value
+															? MdCancel
+															:
+															MdCheckCircle
+															
+													}
+												/>
+												<Text color={textColor} fontSize='sm' fontWeight='700'>
+													{cell.value}
+												</Text>
+											</Flex>
+										);
+									}
+									else if (cell.column.Header === "DATE") {
 										data = (
 											<Text color={textColor} fontSize='sm' fontWeight='700'>
 												{cell.value}
