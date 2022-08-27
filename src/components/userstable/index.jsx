@@ -26,6 +26,7 @@ import Menu from "components/menu/MainMenu";
 // Assets
 import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
 import {useHistory} from "react-router-dom";
+import { SearchBar } from "components/navbar/searchBar/SearchBar";
 export default function UsersTable(props) {
 	const {columnsData, tableData} = props;
 	const history = useHistory();

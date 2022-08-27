@@ -1,4 +1,4 @@
-import { Box, Button, HStack, VStack } from "@chakra-ui/react";
+import { Box, Button, CircularProgress, HStack, VStack } from "@chakra-ui/react";
 import React, { Fragment, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllUsersAccounts } from "actions/admin/admin";
@@ -7,10 +7,11 @@ import PaginatedItems from "components/pagination";
 import { useState } from "react";
 import UsersTable from "components/userstable";
 import {usersColumnData} from "../dataTables/variables/columnsData";
+import { SearchBar } from "components/navbar/searchBar/SearchBar";
 
 const Users = () => {
   const dispatch = useDispatch();
-  const { users } = useSelector((s) => s.Admin);
+  const { users, loading } = useSelector((s) => s.Admin);
   const history = useHistory();
   const location = useLocation();
   const [limit, pageLimit] = useState(5);
@@ -41,28 +42,72 @@ const Users = () => {
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
-  }, [location.search]);
+  }, []);
 
   const handlePageClick = (offset, pageCount) => {
     addQuery("skip", offset);
   };
+
+  const [searchedMembers, setSearchedMembers] = useState([]);
+  console.log("🚀 ~ file: index.jsx ~ line 52 ~ Users ~ searchedMembers", searchedMembers)
+
+  const searchHandler = (value) =>{
+    console.log("🚀 ~ file: SearchBar.js ~ line 21 ~ searchHandler ~ value", value)
+    const arr = users?.users?.filter(u => u?.username.includes(value))
+    setSearchedMembers(arr)
+    console.log('filtered array :', arr)
+
+  }
+  
+
+
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
-      {users?.users.length > 0 && (
+      <HStack width={'100%'} justifyContent={'flex-end'}>
+        <HStack padding={'10px'} width={'40%'} borderRadius={'30px'} background={'white'}>
+      <SearchBar barSize={'100%'} searchHandler={searchHandler}/>
+      </HStack>
+      </HStack>
+      
+      {loading ? 
+      (
+      <CircularProgress isIndeterminate={true} />
+      )
+      :
+      searchedMembers?.length > 0 ?  
+      (
         <Fragment>
           <UsersTable
             columnsData={usersColumnData}
-            tableData={users.users}
+            tableData={searchedMembers}
             addQuery={addQuery}
             removeQuery={removeQuery}
           />
           <PaginatedItems
             itemsPerPage={limit}
             handlePageClickForApi={handlePageClick}
-            itemsCount={users.pagination.total}
+            itemsCount={users?.pagination.total}
           />
         </Fragment>
-      )}
+      )
+      :
+      users?.users?.length > 0 &&
+      (
+        <Fragment>
+          <UsersTable
+            columnsData={usersColumnData}
+            tableData={users?.users}
+            addQuery={addQuery}
+            removeQuery={removeQuery}
+          />
+          <PaginatedItems
+            itemsPerPage={limit}
+            handlePageClickForApi={handlePageClick}
+            itemsCount={users?.pagination.total}
+          />
+        </Fragment>
+      )
+    }
     </VStack>
   );
 };

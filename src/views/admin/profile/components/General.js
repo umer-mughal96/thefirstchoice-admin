@@ -3,6 +3,7 @@ import { SimpleGrid, Text, useColorModeValue } from "@chakra-ui/react";
 // Custom components
 import Card from "components/card/Card.js";
 import React from "react";
+import { useSelector } from "react-redux";
 import Information from "views/admin/profile/components/Information";
 
 // Assets
@@ -15,53 +16,63 @@ export default function GeneralInformation(props) {
     "0px 18px 40px rgba(112, 144, 176, 0.12)",
     "unset"
   );
+
+  const { userDetail } = useSelector((s) => s.Admin);
+
   return (
     <Card mb={{ base: "0px", "2xl": "20px" }} {...rest}>
       <Text
         color={textColorPrimary}
-        fontWeight='bold'
-        fontSize='2xl'
-        mt='10px'
-        mb='4px'>
-        General Information
+        fontWeight="bold"
+        fontSize="2xl"
+        mt="10px"
+        mb="4px"
+      >
+        User Detail
       </Text>
-      <Text color={textColorSecondary} fontSize='md' me='26px' mb='40px'>
-        As we live, our hearts turn colder. Cause pain is what we go through as
-        we become older. We get insulted by others, lose trust for those others.
-        We get back stabbed by friends. It becomes harder for us to give others
-        a hand. We get our heart broken by people we love, even that we give
-        them all...
-      </Text>
-      <SimpleGrid columns='2' gap='20px'>
+
+      <SimpleGrid columns="3" gap="20px" py={4}>
         <Information
           boxShadow={cardShadow}
-          title='Education'
-          value='Stanford University'
+          title="Full Name:"
+          value={
+            userDetail?.user ? userDetail?.user.fullName : "Ahtisham Jalil"
+          }
+        />
+        <Information boxShadow={cardShadow} title="Username:" value={userDetail?.user ? userDetail?.user.username : "shami"} />
+        <Information boxShadow={cardShadow} title="Country:" value={userDetail?.user ? userDetail?.user.country : "Pakistan"}  />
+        <Information
+          boxShadow={cardShadow}
+          title="Email:"
+          value={userDetail?.user ? userDetail?.user.email : "ranahatisham23@gmail.com"} 
         />
         <Information
           boxShadow={cardShadow}
-          title='Languages'
-          value='English, Spanish, Italian'
+          title="Joined Date:"
+          value={userDetail?.user ? userDetail?.user.createdAt : "10/39/28"} 
         />
         <Information
           boxShadow={cardShadow}
-          title='Department'
-          value='Product Design'
+          title="Referral Username:"
+          value={userDetail?.user ? userDetail?.user.referralUsername : "admin"} 
+        />
+
+        <Information
+          boxShadow={cardShadow}
+          title="Package Title:"
+          value={userDetail?.membership?.packageAmount
+            ? userDetail?.membership?.packageAmount
+            : "NA"}
         />
         <Information
           boxShadow={cardShadow}
-          title='Work History'
-          value='Google, Facebook'
+          title="Membership Status:"
+          value={userDetail?.membership?.isActive ? "Active" : "NA"}
         />
         <Information
           boxShadow={cardShadow}
-          title='Organization'
-          value='Simmmple Web LLC'
-        />
-        <Information
-          boxShadow={cardShadow}
-          title='Birthday'
-          value='20 July 1986'
+          title="Total Earned:"
+          value={userDetail?.account ? userDetail?.account.totalEarning : "25000"}
         />
       </SimpleGrid>
     </Card>

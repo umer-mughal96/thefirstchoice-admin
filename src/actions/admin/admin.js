@@ -6,6 +6,7 @@ import {getAllUsersFundsService} from "services/admin/admin";
 import {getUserAllDetailsService} from "services/admin/admin";
 import {blockUserService} from "services/admin/admin";
 import {unBlockUserService} from "services/admin/admin";
+import { bypassEmailService } from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -88,5 +89,23 @@ export const unBlockUser = (id) => async (dispatch) => {
 	} catch (err) {
 		ErrorNoty(err?.response?.data?.msg)
 		dispatch({type: constants.UNBLOCK_USER_FAILED})
+	}
+};
+
+
+export const bypassEmail = (id, activated) => async (dispatch) => {
+	console.log(activated)
+	try {
+		const obj ={
+			userId: id,
+			activated: activated
+		}
+		const res = await bypassEmailService(obj)
+		if (res.data.success == true) {
+			dispatch({type: constants.BYPASS_EMAIL_SUCCESS, payload: id})
+		}
+	} catch (err) {
+		ErrorNoty(err?.response?.data?.msg)
+		dispatch({type: constants.BYPASS_EMAIL_FAILED})
 	}
 };
