@@ -2,8 +2,14 @@ import React, { Fragment, useEffect, useState } from "react";
 import {
   Box,
   Button,
+  FormControl,
+  FormLabel,
   HStack,
   Icon,
+  Input,
+  InputGroup,
+  InputLeftElement,
+  Stack,
   Text,
   Textarea,
   useColorModeValue,
@@ -12,8 +18,11 @@ import {
 import Card from "components/card/Card";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCross, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { useDispatch } from "react-redux";
+import { approveDisapproveFund } from "actions/admin/admin";
 
 const DetailFund = ({ match }, props) => {
+
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
   const bg = useColorModeValue("gray.100", "navy.700");
   const bShadow = useColorModeValue(
@@ -23,26 +32,42 @@ const DetailFund = ({ match }, props) => {
 
   const textColorSecondary = "gray.400";
   const { ...rest } = props;
-  const { username } = match.params;
+  const { id } = match.params;
+  console.log('fund detail page', id)
 
-  const [disapproveReason, setDisapproveReason] = useState('');
-  const [disapproveState, setDisapproveState] = useState(false)
+  const [disapproveReason, setDisapproveReason] = useState();
+  const [disapproveState, setDisapproveState] = useState(false);
+  const [approveDisapproveFundObj, setApproveDisapproveFundObj] = useState({
+    id: id,
+    status: 'pending'
+  });
 
-  const approveHandler = () =>{
+  const dispatch = useDispatch();
+  
+  const approveHandler = () => {
+    setApproveDisapproveFundObj({ 
+      ...approveDisapproveFundObj, status : 'approved'
+    })
+    console.log('fund Obj::::::', approveDisapproveFundObj)
 
-  }
+    if(approveDisapproveFundObj.status == 'approved')
+    dispatch(approveDisapproveFund(approveDisapproveFundObj));
+  };
 
-  const disapproveHandler = () =>{
-    setDisapproveState(!disapproveState)
-  }
+  const disapproveHandler = () => {
+    setDisapproveState(!disapproveState);
+    setApproveDisapproveFundObj({...approveDisapproveFundObj, status: 'cancelled'})
+  };
 
-  const reasonHandler = () =>{
 
-  }
+  const submitHandler = () => {
+    
+    approveDisapproveFundObj['reason'] = disapproveReason;
+    if(id && approveDisapproveFundObj.reason && approveDisapproveFundObj.status === 'cancelled'){
+      dispatch(approveDisapproveFund(approveDisapproveFundObj))
+    }
 
-  const submitHandler = () =>{
-    setDisapproveState(false)
-  }
+  };
 
   console.log("🚀 ~ file: index.jsx ~ line 4 ~ DetailFund ~ match", match);
   return (
@@ -81,7 +106,11 @@ const DetailFund = ({ match }, props) => {
                   Approve
                 </Text>
 
-                <Button colorScheme="teal" variant="outline" onClick={approveHandler}>
+                <Button
+                  colorScheme="green"
+                  variant="outline"
+                  onClick={approveHandler}
+                >
                   <FontAwesomeIcon icon={faCheck} />
                 </Button>
               </VStack>
@@ -89,37 +118,49 @@ const DetailFund = ({ match }, props) => {
                 <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
                   Disapprove
                 </Text>
-                <Button colorScheme="teal" variant="outline" onClick={disapproveHandler}>
+                <Button
+                  colorScheme="red"
+                  variant="outline"
+                  onClick={disapproveHandler}
+                >
                   <FontAwesomeIcon icon={faXmark} />
                 </Button>
               </VStack>
             </Box>
           </Card>
 
+          {disapproveState && (
+            <Card
+              bg={bg}
+              display={"flex"}
+              flexDirection={"column"}
+              justifyContent={"flex-start"}
+              boxShadow={bShadow}
+              gap={4}
+              {...rest}
+            >
+              <Text>Reason</Text>
+              <Textarea
+                value={disapproveReason}
+                onChange={(e)=> setDisapproveReason(e.target.value)}
+                placeholder="Reason to Decline!..."
+                size="sm"
+                borderRadius={"16px"}
+                
+              />
+              <Button
+                colorScheme="white"
+                border={"none"}
+                variant="outline"
+                background={"#7551ff"}
+                onClick={()=> submitHandler()}
+              >
+                Submit
+              </Button>
+            </Card>
+          )}
 
-{disapproveState && 
-          <Card
-            bg={bg}
-            display={"flex"}
-            flexDirection={"column"}
-            justifyContent={"flex-start"}
-            boxShadow={bShadow}
-            gap={4}
-            {...rest}
-          >
-            <Text>Reason</Text>
-            <Textarea
-              value={disapproveReason}
-              onChange={reasonHandler}
-              placeholder="Here is a sample placeholder"
-              size="sm"
-              borderRadius={'16px'}
-            />
-            <Button colorScheme="white" border={'none'} variant="outline" background={'#7551ff'} onClick={submitHandler}>
-              Submit
-            </Button>
-          </Card>
-          }
+          
         </VStack>
       </Card>
     </VStack>

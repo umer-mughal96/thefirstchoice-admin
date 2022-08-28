@@ -7,6 +7,9 @@ import {getUserAllDetailsService} from "services/admin/admin";
 import {blockUserService} from "services/admin/admin";
 import {unBlockUserService} from "services/admin/admin";
 import { bypassEmailService } from "services/admin/admin";
+import { approveFundService } from "services/admin/admin";
+import { addManualFundService } from "services/admin/admin";
+import { approveDisapproveFundService } from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -109,3 +112,25 @@ export const bypassEmail = (id, activated) => async (dispatch) => {
 		dispatch({type: constants.BYPASS_EMAIL_FAILED})
 	}
 };
+
+
+export const addManualFund = (data) => async(dispacth) =>{
+	try {
+		const res = await addManualFundService(data);
+		console.log('Manual fund',res)
+
+	} catch (err) {
+		
+	}
+}
+
+export const approveDisapproveFund = (data) => async(dispacth) =>{
+	try {
+		console.log('test1')
+		const res = await approveDisapproveFundService(data);
+		console.log('approvefund',res)
+
+	} catch (err) {
+		
+	}
+}

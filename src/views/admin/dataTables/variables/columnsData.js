@@ -104,8 +104,8 @@ export const usersColumnData = [
 
 export const fundsColumnData = [
 	{
-	  Header: "USERNAME",
-	  accessor: "userId.username",
+	  Header: "USER ID",
+	  accessor: "_id",
 	},
 	{
 	  Header: "FUND STATUS",

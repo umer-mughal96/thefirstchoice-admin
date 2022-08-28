@@ -8,3 +8,7 @@ export const blockUserService = (data) =>  axios.post(`/api/v1/admin/block-user`
 export const unBlockUserService = (data) =>  axios.post(`/api/v1/admin/unblock-user`,data);
 
 export const bypassEmailService = (data) =>  axios.post(`/api/v1/admin/email-bypass`,data);
+
+export const addManualFundService = (data) =>  axios.post(`/api/v1/admin/add/fund-manually`,data);
+export const approveDisapproveFundService = (data) =>  axios.post(`/api/v1/admin/approve-fund`,data);
+// export const disapproveFundService = (data) =>  axios.post(`/api/v1/admin/`,data);

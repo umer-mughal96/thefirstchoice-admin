@@ -101,7 +101,7 @@ export default function FundsTable(props) {
 							<Tr {...row.getRowProps()} key={index}>
 								{row.cells.map((cell, index) => {
 									let data = "";
-									if (cell.column.Header === "USERNAME") {
+									if (cell.column.Header === "USER ID") {
 										data = (
 											<Text color={textColor} fontSize='sm' fontWeight='700' onClick={() => history.push(`/admin/fund/${cell.value}`)} >
 												{cell.value}
