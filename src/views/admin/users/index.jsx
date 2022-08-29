@@ -42,7 +42,7 @@ const Users = () => {
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
-  }, []);
+  }, [location?.search]);
 
   const handlePageClick = (offset, pageCount) => {
     addQuery("skip", offset);

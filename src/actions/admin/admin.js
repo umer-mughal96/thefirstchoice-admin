@@ -112,23 +112,84 @@ export const bypassEmail = (id, activated) => async (dispatch) => {
 };
 
 
-export const addManualFund = (data) => async(dispacth) =>{
+export const addManualFund = (data, toast) => async(dispacth) =>{
 	try {
 		const res = await addManualFundService(data);
 		console.log('Manual fund',res)
+		if(res.data.success == true){
+			toast({
+				title: "Fund Added",
+				description: "Fund added successfully!",
+				status: "success",
+				duration: 3000,
+				isClosable: true,
+				position: "top",
+			  });
+		}
 
 	} catch (err) {
+		toast({
+			title: err?.message,
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
 		
 	}
 }
 
-export const approveDisapproveFund = (data) => async(dispacth) =>{
+export const approveFund = (data, toast , responseHandler) => async(dispacth) =>{
 	try {
-		console.log('test1')
 		const res = await approveDisapproveFundService(data);
 		console.log('approvefund',res)
+		if(res.data.success == true){
+			responseHandler('approve')
+			console.log('test1')
+			toast({
+				title: "Fund Approved",
+				description: "Fund approved successfully!",
+				status: "success",
+				duration: 3000,
+				isClosable: true,
+				position: "top",
+			  });
+		}
 
 	} catch (err) {
+		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
 		
+	}
+}
+
+
+export const disapproveFund = (data, toast, responseHandler) => async(dispacth) =>{
+	try {
+		const res = await approveDisapproveFundService(data);
+		console.log('disapprovefund',res)
+		if(res.data.success == true){
+			responseHandler('disapprove')
+			console.log('test1')
+			toast({
+				title: "Fund Cancelled",
+				description: "Fund cancelled successfully!",
+				status: "success",
+				duration: 3000,
+				isClosable: true,
+				position: "top",
+			  });
+		}
+
+	} catch (err) {
+		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
+		toast({
+			title: err?.message,
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
 	}
 }

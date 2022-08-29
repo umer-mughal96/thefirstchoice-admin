@@ -12,6 +12,7 @@ import {
   InputGroup,
   InputLeftElement,
   Input,
+  useToast
 } from "@chakra-ui/react";
 import Card from "components/card/Card";
 import { useDispatch, useSelector } from "react-redux";
@@ -28,21 +29,25 @@ const DetailUser = ({ match }) => {
   const { userDetail } = useSelector((s) => s.Admin);
   const { username } = match.params;
   console.log('first', match.params)
-  const [checked, setIsChecked] = useState(userDetail?.user?.blocked);
   const textColor = useColorModeValue("secondaryGray.900", "white");
   const dispatch = useDispatch();
   const [addFundObj, setAddFundObj] = useState({
-    userId: '',
+    userId: userDetail?.user?._id,
     fundAmount: null
   })
+  const toast = useToast();
 
 
+  const changeHandler = (e) =>{
+    setAddFundObj({
+      ...addFundObj, fundAmount : Number(e.target.value)
+    })
+  }
   const addFundHandler = () =>{
-      setAddFundObj({
-        ...addFundObj, userId: userDetail?.user?._id 
-      })
+    
     if(addFundObj.userId && addFundObj.fundAmount){
-      dispatch(addManualFund(addFundObj))
+      console.log('check handler')
+      dispatch(addManualFund(addFundObj, toast))
     }
   }
 
@@ -63,7 +68,6 @@ const DetailUser = ({ match }) => {
             w={{ base: "100%", md: "50%" }}
             background={bgColor}
             borderRadius="20px"
-            mx={{ base: "auto", lg: "unset" }}
             p={"20px"}
             alignItems={"flex-start"}
           >
@@ -107,12 +111,12 @@ const DetailUser = ({ match }) => {
                   fontSize="sm"
                   ms={{ base: "0px", md: "0px" }}
                   type="number"
-                  name="amount"
+                  name="fundValue"
                   placeholder="Enter amount"
                   mb="24px"
                   fontWeight="500"
                   size="lg"
-                  onChange={(e)=> setAddFundObj({...addFundObj, fundAmount : e.target.value})}
+                  onChange={changeHandler}
                 />
               </InputGroup>
 
@@ -123,7 +127,7 @@ const DetailUser = ({ match }) => {
                 w="100%"
                 h="50"
                 mb="24px"
-                onClick={addFundHandler}
+                onClick={()=> addFundHandler()}
               >
                 Submit
               </Button>

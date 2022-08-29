@@ -14,12 +14,14 @@ import {
   Textarea,
   useColorModeValue,
   VStack,
+  useToast
 } from "@chakra-ui/react";
 import Card from "components/card/Card";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCross, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useDispatch } from "react-redux";
-import { approveDisapproveFund } from "actions/admin/admin";
+import { approveFund } from "actions/admin/admin";
+import { disapproveFund } from "actions/admin/admin";
 
 const DetailFund = ({ match }, props) => {
 
@@ -35,23 +37,31 @@ const DetailFund = ({ match }, props) => {
   const { id } = match.params;
   console.log('fund detail page', id)
 
+  const toast = useToast();
   const [disapproveReason, setDisapproveReason] = useState();
   const [disapproveState, setDisapproveState] = useState(false);
   const [approveDisapproveFundObj, setApproveDisapproveFundObj] = useState({
     id: id,
     status: 'pending'
   });
-
+  const [ifFundApproved, setIfFundApproved] = useState('');
   const dispatch = useDispatch();
+  console.log('fund Obj::::::', ifFundApproved)
+  
+
+  const responseHandler = (obj) =>{
+    console.log(obj)
+    setIfFundApproved(obj)
+  }
   
   const approveHandler = () => {
     setApproveDisapproveFundObj({ 
       ...approveDisapproveFundObj, status : 'approved'
     })
-    console.log('fund Obj::::::', approveDisapproveFundObj)
-
-    if(approveDisapproveFundObj.status == 'approved')
-    dispatch(approveDisapproveFund(approveDisapproveFundObj));
+    
+    if(approveDisapproveFundObj.status == 'approved'){
+    dispatch(approveFund(approveDisapproveFundObj, toast, responseHandler));
+  }
   };
 
   const disapproveHandler = () => {
@@ -59,16 +69,20 @@ const DetailFund = ({ match }, props) => {
     setApproveDisapproveFundObj({...approveDisapproveFundObj, status: 'cancelled'})
   };
 
-
+  
+  
+  
   const submitHandler = () => {
     
     approveDisapproveFundObj['reason'] = disapproveReason;
     if(id && approveDisapproveFundObj.reason && approveDisapproveFundObj.status === 'cancelled'){
-      dispatch(approveDisapproveFund(approveDisapproveFundObj))
+      dispatch(disapproveFund(approveDisapproveFundObj, toast, responseHandler))
     }
-
+    setDisapproveState(false)
+    
+    
   };
-
+  
   console.log("🚀 ~ file: index.jsx ~ line 4 ~ DetailFund ~ match", match);
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
@@ -100,7 +114,9 @@ const DetailFund = ({ match }, props) => {
               </Text>
             </Box>
 
-            <Box display={"flex"} flexDirection={"row"} gap={6}>
+            <Box display={"flex"} flexDirection={"row"} gap={6} alignItems={'center'}>
+              {ifFundApproved == 'approve' ? <Text>Approved</Text> : ifFundApproved == 'disapprove' ? <Text>Canceled</Text> : 
+              <>
               <VStack>
                 <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
                   Approve
@@ -126,6 +142,8 @@ const DetailFund = ({ match }, props) => {
                   <FontAwesomeIcon icon={faXmark} />
                 </Button>
               </VStack>
+              </>
+              }
             </Box>
           </Card>
 

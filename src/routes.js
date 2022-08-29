@@ -16,9 +16,11 @@ import NFTMarketplace from "views/admin/marketplace";
 import Profile from "views/admin/profile";
 import DataTables from "views/admin/dataTables";
 import UserSupport from "views/admin/userSupport";
+import Withdraw from "views/admin/withdraw";
 
 // Auth Imports
 import SignInCentered from "views/auth/signIn";
+import { FaDollyFlatbed } from "react-icons/fa";
 
 const routes = [
   {
@@ -60,6 +62,21 @@ const routes = [
 	query: '',
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,
+  },
+  {
+    name: "Withdraw",
+    layout: "/admin",
+    path: "/withdraw",
+    icon: (
+      <Icon
+        as={FaDollyFlatbed}
+        width='20px'
+        height='20px'
+        color='inherit'
+      />
+    ),
+    component: Withdraw,
+    secondary: true,
   },
   {
     name: "User Support",
