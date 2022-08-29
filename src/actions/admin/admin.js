@@ -1,5 +1,4 @@
 import * as constants from "./constants";
-import {SuccessNoty, ErrorNoty} from "utils/notifications";
 import {getUserAccountService} from "services/admin/admin";
 import {getAllUsersAccountsService} from "services/admin/admin";
 import {getAllUsersFundsService} from "services/admin/admin";
@@ -22,7 +21,6 @@ export const getAllUsersAccounts = (query) => async (dispatch) => {
 
 
 	} catch (err) {
-		ErrorNoty(err?.response?.data?.msg)
 		dispatch({type: constants.GET_USERS_FAILED})
 	}
 };
@@ -41,7 +39,7 @@ export const getAllUsersFunds = (query) => async (dispatch) => {
 
 
 	} catch (err) {
-		ErrorNoty(err?.response?.data?.msg)
+		
 		dispatch({type: constants.GET_USERS_FUNDS_FAILED})
 	}
 };
@@ -58,7 +56,7 @@ export const getUserAllDetail = (username) => async (dispatch) => {
 			dispatch({type: constants.GET_USER_ALL_DETAILS_SUCCESS, payload: res.data.details})
 		}
 	} catch (err) {
-		ErrorNoty(err?.response?.data?.msg)
+		
 		dispatch({type: constants.GET_USER_ALL_DETAILS_FAILED})
 	}
 };
@@ -75,7 +73,7 @@ export const blockUser = (id) => async (dispatch) => {
 			dispatch({type: constants.BLOCK_USER_SUCCESS, payload: id})
 		}
 	} catch (err) {
-		ErrorNoty(err?.response?.data?.msg)
+		
 		dispatch({type: constants.BLOCK_USER_FAILED})
 	}
 };
@@ -90,7 +88,7 @@ export const unBlockUser = (id) => async (dispatch) => {
 			dispatch({type: constants.UNBLOCK_USER_SUCCESS, payload: id})
 		}
 	} catch (err) {
-		ErrorNoty(err?.response?.data?.msg)
+		
 		dispatch({type: constants.UNBLOCK_USER_FAILED})
 	}
 };
@@ -108,7 +106,7 @@ export const bypassEmail = (id, activated) => async (dispatch) => {
 			dispatch({type: constants.BYPASS_EMAIL_SUCCESS, payload: id})
 		}
 	} catch (err) {
-		ErrorNoty(err?.response?.data?.msg)
+		
 		dispatch({type: constants.BYPASS_EMAIL_FAILED})
 	}
 };

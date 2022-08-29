@@ -13,7 +13,6 @@ import {
 
 export default function Footer() {
   const textColor = useColorModeValue("gray.400", "white");
-  const { toggleColorMode } = useColorMode();
   return (
     <Flex
       zIndex='3'
@@ -38,63 +37,20 @@ export default function Footer() {
         {" "}
         &copy; {1900 + new Date().getYear()}
         <Text as='span' fontWeight='500' ms='4px'>
-          The First Choice. All Rights Reserved. Made with love by
+        COPYRIGHT © 2022 
           <Link
             mx='3px'
             color={textColor}
             href='https://www.simmmple.com'
             target='_blank'
-            fontWeight='700'>
-            Simmmple!
+            fontWeight='700'
+            >
+            TheFirstchoice
           </Link>
+          , All rights Reserved
         </Text>
       </Text>
-      <List display='flex'>
-        <ListItem
-          me={{
-            base: "20px",
-            md: "44px",
-          }}>
-          <Link
-            fontWeight='500'
-            color={textColor}
-            href='mailto:hello@simmmple.com'>
-            Support
-          </Link>
-        </ListItem>
-        <ListItem
-          me={{
-            base: "20px",
-            md: "44px",
-          }}>
-          <Link
-            fontWeight='500'
-            color={textColor}
-            href='https://www.simmmple.com/licenses'>
-            License
-          </Link>
-        </ListItem>
-        <ListItem
-          me={{
-            base: "20px",
-            md: "44px",
-          }}>
-          <Link
-            fontWeight='500'
-            color={textColor}
-            href='https://simmmple.com/terms-of-service'>
-            Terms of Use
-          </Link>
-        </ListItem>
-        <ListItem>
-          <Link
-            fontWeight='500'
-            color={textColor}
-            href='https://www.blog.simmmple.com/'>
-            Blog
-          </Link>
-        </ListItem>
-      </List>
+      
     </Flex>
   );
 }

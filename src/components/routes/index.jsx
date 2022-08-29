@@ -2,7 +2,6 @@ import React from "react";
 import { Route, Switch, Redirect} from "react-router-dom";
 import AuthLayout from "layouts/auth";
 import AdminLayout from "layouts/admin";
-import RTLLayout from "layouts/rtl";
 import MainDashboard from "views/admin/default";
 import SignIn from 'views/auth/signIn';
 import Private from "utils/Private";

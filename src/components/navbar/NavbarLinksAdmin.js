@@ -27,7 +27,7 @@ import { IoMdMoon, IoMdSunny } from "react-icons/io";
 import { FaEthereum } from "react-icons/fa";
 import routes from "routes.js";
 import {useHistory} from "react-router-dom";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {logoutUser} from "actions/auth/auth";
 export default function HeaderLinks(props) {
   const { secondary } = props;
@@ -49,6 +49,8 @@ export default function HeaderLinks(props) {
   const history = useHistory();
   const dispatch = useDispatch()
 
+  const { user } = useSelector(s => s.Auth);
+
 
   return (
     <Flex
@@ -60,7 +62,7 @@ export default function HeaderLinks(props) {
       p='10px'
       borderRadius='30px'
       boxShadow={shadow}>
-      <SearchBar
+      {/* <SearchBar
         mb={secondary ? { base: "10px", md: "unset" } : "unset"}
         me='10px'
         borderRadius='30px'
@@ -95,9 +97,9 @@ export default function HeaderLinks(props) {
             ETH
           </Text>
         </Text>
-      </Flex>
+      </Flex> */}
       <SidebarResponsive routes={routes} />
-      <Menu>
+      {/* <Menu>
         <MenuButton p='0px'>
           <Icon
             mt='6px'
@@ -153,9 +155,9 @@ export default function HeaderLinks(props) {
             </MenuItem>
           </Flex>
         </MenuList>
-      </Menu>
+      </Menu> */}
 
-      <Menu>
+      {/* <Menu>
         <MenuButton p='0px'>
           <Icon
             mt='6px'
@@ -210,9 +212,91 @@ export default function HeaderLinks(props) {
             </Link>
           </Flex>
         </MenuList>
-      </Menu>
+      </Menu> */}
 
-      <Button
+
+<Button
+        variant='no-hover'
+        bg='transparent'
+        p='4'
+        minW='unset'
+        minH='unset'
+        h='18px'
+        color={textColor}
+        w='max-content'
+        onClick={toggleColorMode}>
+        <Icon
+          me='10px'
+          h='18px'
+          w='18px'
+          color={textColor}
+          as={colorMode === "light" ? IoMdMoon : IoMdSunny}
+        />
+        {colorMode === 'light' ? 'Dark Mode' : 'Light Mode'}
+      </Button>
+      <Menu>
+        <MenuButton p='0px'>
+          <Avatar
+            _hover={{ cursor: "pointer" }}
+            color='white'
+            name={user?.fullName}
+            bg='#11047A'
+            size='sm'
+            w='40px'
+            h='40px'
+            src={user?.profileImage}
+          />
+        </MenuButton>
+        <MenuList
+          boxShadow={shadow}
+          p='0px'
+          mt='10px'
+          borderRadius='20px'
+          bg={menuBg}
+          border='none'>
+          <Flex w='100%' mb='0px'>
+            <Text
+              ps='20px'
+              pt='16px'
+              pb='10px'
+              w='100%'
+              borderBottom='1px solid'
+              borderColor={borderColor}
+              fontSize='sm'
+              fontWeight='700'
+              color={textColor}>
+              👋&nbsp; Hey, {user?.username}
+            </Text>
+          </Flex>
+          <Flex flexDirection='column' p='10px'>
+            <MenuItem
+              _hover={{ bg: "none" }}
+              _focus={{ bg: "none" }}
+              borderRadius='8px'
+              px='14px'
+              onClick={()=> history.push('/user/profile')}>
+              <Text fontSize='sm' color={textColor}>Profile Settings</Text>
+            </MenuItem>
+            {/* <MenuItem
+              _hover={{ bg: "none" }}
+              _focus={{ bg: "none" }}
+              borderRadius='8px'
+              px='14px'>
+              <Text fontSize='sm'>Newsletter Settings</Text>
+            </MenuItem> */}
+            <MenuItem
+              _hover={{ bg: "none" }}
+              _focus={{ bg: "none" }}
+              color='red.400'
+              borderRadius='8px'
+              px='14px'
+              onClick={() => dispatch(logoutUser(history))}>
+              <Text fontSize='sm'>Log out</Text>
+            </MenuItem>
+          </Flex>
+        </MenuList>
+      </Menu>
+      {/* <Button
         variant='no-hover'
         bg='transparent'
         p='0px'
@@ -270,13 +354,7 @@ export default function HeaderLinks(props) {
               px='14px'>
               <Text fontSize='sm'>Profile Settings</Text>
             </MenuItem>
-            <MenuItem
-              _hover={{ bg: "none" }}
-              _focus={{ bg: "none" }}
-              borderRadius='8px'
-              px='14px'>
-              <Text fontSize='sm'>Newsletter Settings</Text>
-            </MenuItem>
+            
             <MenuItem
               _hover={{ bg: "none" }}
               _focus={{ bg: "none" }}
@@ -289,7 +367,7 @@ export default function HeaderLinks(props) {
             </MenuItem>
           </Flex>
         </MenuList>
-      </Menu>
+      </Menu> */}
     </Flex>
   );
 }

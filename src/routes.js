@@ -7,6 +7,7 @@ import {
   MdHome,
   MdLock,
   MdOutlineShoppingCart,
+  MdOutlineHeadsetMic,
 } from "react-icons/md";
 
 // Admin Imports
@@ -14,7 +15,7 @@ import MainDashboard from "views/admin/default";
 import NFTMarketplace from "views/admin/marketplace";
 import Profile from "views/admin/profile";
 import DataTables from "views/admin/dataTables";
-import RTL from "views/admin/rtl";
+import UserSupport from "views/admin/userSupport";
 
 // Auth Imports
 import SignInCentered from "views/auth/signIn";
@@ -60,6 +61,21 @@ const routes = [
     icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
     component: Profile,
   },
+  {
+    name: "User Support",
+    layout: "/admin",
+    path: "/user-support",
+    icon: (
+      <Icon
+        as={MdOutlineHeadsetMic}
+        width='20px'
+        height='20px'
+        color='inherit'
+      />
+    ),
+    component: UserSupport,
+    secondary: true,
+  }
   
 ];
 

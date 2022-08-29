@@ -4,7 +4,6 @@ import {loginUserService} from "services/auth/auth";
 import {recoveryUserService} from "services/auth/auth";
 import {updateUserService} from "services/auth/auth";
 import {getAllUserService} from "services/auth/auth";
-import {SuccessNoty, ErrorNoty} from "utils/notifications";
 import {activateAccountService} from "services/auth/auth";
 import {checkUserStatus} from "services/auth/auth";
 import {logoutService} from "services/auth/auth";
@@ -20,7 +19,7 @@ export const logoutUser = (history) => async (dispatch) => {
 			history.push('/')
 		}
 	} catch (err) {
-		ErrorNoty(err.message)
+		
 		dispatch({type: constants.USER_LOGOUT_FAILED, payload: err})
 
 	}
@@ -70,7 +69,7 @@ export const loginUser = (data, history, toast) => async (dispatch) => {
 			history.push('/admin/dashboard')
 		}
 	} catch (err) {
-		ErrorNoty(err.response.data.msg);
+		
 		dispatch({type: constants.LOGIN_USER_FAILED, payload: err})
 	}
 };
