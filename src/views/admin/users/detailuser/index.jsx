@@ -40,13 +40,25 @@ const DetailUser = ({ match }) => {
 
   const changeHandler = (e) =>{
     setAddFundObj({
-      ...addFundObj, fundAmount : Number(e.target.value)
+      ...addFundObj, fundAmount : Number(e.target.value), userId : userDetail?.user?._id
     })
   }
   const addFundHandler = () =>{
+    console.log(addFundObj)
+    if(addFundObj.fundAmount == 0){
+      toast({
+        title: "Amount Required",
+      description: "Amount should not be zero!",
+      status: "error",
+      duration: 3000,
+      isClosable: true,
+      position: "top",
+      })
+    }
     
     if(addFundObj.userId && addFundObj.fundAmount){
-      console.log('check handler')
+      
+      console.log('check handler') 
       dispatch(addManualFund(addFundObj, toast))
     }
   }
@@ -127,7 +139,7 @@ const DetailUser = ({ match }) => {
                 w="100%"
                 h="50"
                 mb="24px"
-                onClick={()=> addFundHandler()}
+                onClick={addFundHandler}
               >
                 Submit
               </Button>

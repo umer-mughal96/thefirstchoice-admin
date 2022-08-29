@@ -110,7 +110,7 @@ const DetailFund = ({ match }, props) => {
                 User Fund
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
-                Username
+                {id}
               </Text>
             </Box>
 

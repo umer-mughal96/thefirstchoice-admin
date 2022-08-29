@@ -42,7 +42,7 @@ const Users = () => {
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
-  }, [location?.search]);
+  }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
     addQuery("skip", offset);
@@ -60,16 +60,15 @@ const Users = () => {
   }
   
 
-
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
-      <HStack width={'100%'} justifyContent={'flex-end'}>
+      {/* <HStack width={'100%'} justifyContent={'flex-end'}>
         <HStack padding={'10px'} width={'40%'} borderRadius={'30px'} background={'white'}>
       <SearchBar barSize={'100%'} searchHandler={searchHandler}/>
       </HStack>
-      </HStack>
+      </HStack> */}
       
-      {loading ? 
+      {/* {loading ? 
       (
       <CircularProgress isIndeterminate={true} />
       )
@@ -90,7 +89,8 @@ const Users = () => {
           />
         </Fragment>
       )
-      :
+      : */}
+      {
       users?.users?.length > 0 &&
       (
         <Fragment>
