@@ -90,7 +90,11 @@ const Users = () => {
         </Fragment>
       )
       : */}
-      {
+      {loading ? 
+      (
+      <CircularProgress isIndeterminate={true} />
+      )
+      :
       users?.users?.length > 0 &&
       (
         <Fragment>

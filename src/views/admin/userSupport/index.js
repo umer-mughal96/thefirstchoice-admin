@@ -10,8 +10,12 @@ const UserSupport = () => {
       spacing={10}
       pt={{ base: "180px", md: "80px", xl: "80px" }}
     >
-      <Heading>Support Tickets</Heading>
-      {/* {supportTickets?.tickets.length > 0 ? (
+      {/* {loading ? 
+      (
+      <CircularProgress isIndeterminate={true} />
+      )
+      :
+        supportTickets?.tickets.length > 0 ? (
           <Stack width={"100%"}>
             <UserSupportTable
               columnsData={supportTableData}

@@ -14,7 +14,12 @@ const Withdraw = () => {
       pt={{ base: "180px", md: "80px", xl: "80px" }}
     >
       
-      {/* {withdrawls?.withdraws?.length > 0 ? (
+      {/* {loading ? 
+      (
+      <CircularProgress isIndeterminate={true} />
+      )
+      :
+        withdrawls?.withdraws?.length > 0 ? (
         <VStack width={"100%"}>
           <WithdrawTable
             columnsData={withdrawTableData}

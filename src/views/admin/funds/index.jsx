@@ -1,4 +1,4 @@
-import { Box, Button, HStack, VStack } from "@chakra-ui/react";
+import { Box, Button, CircularProgress, HStack, VStack } from "@chakra-ui/react";
 import React, { Fragment, useEffect } from "react";
 import { columnsDataComplex } from "views/admin/dataTables/variables/columnsData";
 import { useDispatch, useSelector } from "react-redux";
@@ -12,7 +12,7 @@ import {fundsColumnData} from "../dataTables/variables/columnsData";
 
 const Funds = () => {
   const dispatch = useDispatch();
-  const { funds } = useSelector((s) => s.Admin);
+  const { funds, loading } = useSelector((s) => s.Admin);
   const history = useHistory();
   const location = useLocation();
   const [limit, pageLimit] = useState(5);
@@ -50,7 +50,12 @@ const Funds = () => {
   };
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
-      {funds?.funds.length > 0 && (
+      {loading ? 
+      (
+      <CircularProgress isIndeterminate={true} />
+      )
+      :
+      funds?.funds.length > 0 && (
         <Fragment>
           <FundsTable
             columnsData={fundsColumnData}
