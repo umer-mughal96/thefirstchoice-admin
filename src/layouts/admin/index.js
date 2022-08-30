@@ -12,9 +12,12 @@ import routes from "routes.js";
 import MainDashboard from "views/admin/default";
 import Funds from "views/admin/funds";
 import DetailFund from "views/admin/funds/detailfund";
-import Profile  from 'views/admin/profile'
 import Users from "views/admin/users";
 import DetailUser from "views/admin/users/detailuser";
+import Withdraw from "views/admin/withdraw";
+import UserSupport from "views/admin/userSupport";
+import WithdrawDetail from "views/admin/withdraw/withdrawDetail";
+import TicketDetail from "views/admin/userSupport/ticketDetail";
 
 // Custom Chakra theme
 export default function Dashboard(props) {
@@ -53,6 +56,11 @@ export default function Dashboard(props) {
 		}
 		if(location.pathname.includes('fund/')){
 			return 'Fund Details'
+		}
+		if(location.pathname.includes('withdraw/')){
+			return 'Withdraw Details'
+		}if(location.pathname.includes('user-support/')){
+			return 'Ticket Details'
 		}
 
 		return activeRoute;
@@ -174,11 +182,14 @@ export default function Dashboard(props) {
 							render={({match: {url}}) => (
 								<>
 									<Route path={`${url}/dashboard`} component={MainDashboard} exact />
-									<Route path={`${url}/profile`} component={Profile} />
 									<Route path={`${url}/users`} component={Users} />
 									<Route path={`${url}/user/:username`} component={DetailUser} />
 									<Route path={`${url}/funds`} component={Funds} />
 									<Route path={`${url}/fund/:id`} component={DetailFund} />
+									<Route path={`${url}/withdraws`} component={Withdraw} />
+									<Route path={`${url}/withdraw/:username`} component={WithdrawDetail} />
+									<Route path={`${url}/user-supports`} component={UserSupport} />
+									<Route path={`${url}/user-support/:id`} component={TicketDetail} />
 								</>
 							)}
 						/>

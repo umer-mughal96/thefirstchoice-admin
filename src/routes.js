@@ -13,7 +13,6 @@ import {
 // Admin Imports
 import MainDashboard from "views/admin/default";
 import NFTMarketplace from "views/admin/marketplace";
-import Profile from "views/admin/profile";
 import DataTables from "views/admin/dataTables";
 import UserSupport from "views/admin/userSupport";
 import Withdraw from "views/admin/withdraw";
@@ -56,17 +55,9 @@ const routes = [
     component: DataTables,
   },
   {
-    name: "Profile",
-    layout: "/admin",
-    path: "/profile",
-	query: '',
-    icon: <Icon as={MdPerson} width='20px' height='20px' color='inherit' />,
-    component: Profile,
-  },
-  {
     name: "Withdraw",
     layout: "/admin",
-    path: "/withdraw",
+    path: "/withdraws",
     icon: (
       <Icon
         as={FaDollyFlatbed}
@@ -81,7 +72,7 @@ const routes = [
   {
     name: "User Support",
     layout: "/admin",
-    path: "/user-support",
+    path: "/user-supports",
     icon: (
       <Icon
         as={MdOutlineHeadsetMic}
