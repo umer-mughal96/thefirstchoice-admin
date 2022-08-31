@@ -6,6 +6,7 @@ const iniitialState = {
   funds: null,
   error: null,
   userDetail: null,
+  withdraws: null
 };
 
 export const Admin = (state = iniitialState, action) => {
@@ -87,6 +88,7 @@ export const Admin = (state = iniitialState, action) => {
       return {
         ...state,
         loading: false,
+        withdraws: payload
       };
 
     case adminConstants.GET_USER_ALL_WITHDRAWS_SUCCESS:

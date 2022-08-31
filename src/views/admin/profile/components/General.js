@@ -17,7 +17,7 @@ export default function GeneralInformation(props) {
     "unset"
   );
 
-  const { loading,userDetail } = useSelector((s) => s.Admin);
+  const { loading, userDetail } = useSelector((s) => s.Admin);
 
   return (
     <Card mb={{ base: "0px", "2xl": "20px" }} {...rest}>
@@ -35,44 +35,79 @@ export default function GeneralInformation(props) {
         <Information
           boxShadow={cardShadow}
           title="Full Name:"
-          value={
-            userDetail?.user ? userDetail?.user.fullName : "Ahtisham Jalil"
-          }
+          value={userDetail?.user ? userDetail?.user?.fullName : "NA"}
         />
-        <Information boxShadow={cardShadow} title="Username:" value={userDetail?.user ? userDetail?.user.username : "shami"} />
-        <Information boxShadow={cardShadow} title="Country:" value={userDetail?.user ? userDetail?.user.country : "Pakistan"}  />
+        <Information
+          boxShadow={cardShadow}
+          title="Username:"
+          value={userDetail?.user ? userDetail?.user?.username : "NA"}
+        />
+        <Information
+          boxShadow={cardShadow}
+          title="Country:"
+          value={userDetail?.user ? userDetail?.user?.country : "NA"}
+        />
         <Information
           boxShadow={cardShadow}
           title="Email:"
-          value={userDetail?.user ? userDetail?.user.email : "ranahatisham23@gmail.com"} 
+          value={userDetail?.user ? userDetail?.user?.email : "NA"}
         />
         <Information
           boxShadow={cardShadow}
           title="Joined Date:"
-          value={userDetail?.user ? userDetail?.user.createdAt : "10/39/28"} 
+          value={userDetail?.user ? userDetail?.user?.createdAt : "NA"}
         />
         <Information
           boxShadow={cardShadow}
           title="Referral Username:"
-          value={userDetail?.user ? userDetail?.user.referralUsername : "admin"} 
+          value={userDetail?.user ? userDetail?.user?.referralUsername : "NA"}
         />
 
         <Information
           boxShadow={cardShadow}
           title="Package Title:"
-          value={userDetail?.membership?.packageAmount
-            ? userDetail?.membership?.packageAmount
-            : "NA"}
+          value={
+            userDetail?.membership?.packageAmount
+              ? userDetail?.membership?.packageAmount
+              : "NA"
+          }
         />
         <Information
           boxShadow={cardShadow}
           title="Membership Status:"
           value={userDetail?.membership?.isActive ? "Active" : "NA"}
         />
+
         <Information
           boxShadow={cardShadow}
-          title="Total Earned:"
-          value={userDetail?.account ? userDetail?.account.totalEarning : "25000"}
+          title="Account Limit:"
+          value={userDetail?.user ? userDetail?.user?.accLimit : "NA"}
+        />
+        <Information
+          boxShadow={cardShadow}
+          title="Membership Expiry:"
+          value={userDetail?.membership ? userDetail?.membership?.expiry : "NA"}
+        />
+
+        <Information
+          boxShadow={cardShadow}
+          title="Total Deposit:"
+          value={userDetail?.account ? userDetail?.account?.totalDeposit : "NA"}
+        />
+        <Information
+          boxShadow={cardShadow}
+          title="Total Earning:"
+          value={userDetail?.account ? userDetail?.account?.totalEarning : "NA"}
+        />
+        <Information
+          boxShadow={cardShadow}
+          title="My Earning:"
+          value={userDetail?.account ? userDetail?.account?.myEarning : "NA"}
+        />
+        <Information
+          boxShadow={cardShadow}
+          title="Total Withdraw:"
+          value={userDetail?.account ? userDetail?.account?.totalWithdraw : "NA"}
         />
       </SimpleGrid>
     </Card>

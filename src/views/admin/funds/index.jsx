@@ -16,6 +16,7 @@ const Funds = () => {
   const history = useHistory();
   const location = useLocation();
   const [limit, pageLimit] = useState(5);
+  const [isLoading, setIsLoading] = useState(false)
 
   const addQuery = (key, value) => {
     let pathname = location.pathname;
@@ -38,11 +39,13 @@ const Funds = () => {
   };
 
   useEffect(() => {
+    setIsLoading(true)
     dispatch(
       getAllUsersFunds(
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
+    setIsLoading(false)
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -50,7 +53,7 @@ const Funds = () => {
   };
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
-      {loading ? 
+      {isLoading ? 
       (
       <CircularProgress isIndeterminate={true} />
       )

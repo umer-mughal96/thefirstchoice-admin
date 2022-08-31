@@ -13,7 +13,7 @@ export const addManualFundService = (data) =>  axios.post(`/api/v1/admin/add/fun
 export const approveDisapproveFundService = (data) =>  axios.post(`/api/v1/admin/approve-fund`,data);
 
 
-export const getAllUsersWithdrawsService = (query) =>  axios.get(`/api/v1/admin/withdraws${query}`)
+export const getAllUsersWithdrawsService = (query) =>  axios.get(`/api/v1/admin/all-withdraws${query}`)
 export const getUserAllWithdrawsService = (query) =>  axios.get(`/api/v1/admin/withdraws${query}`)
 export const approveDisapproveWithdrawService = (data) =>  axios.post(`/api/v1/admin/approve-withdraw`,data);
 

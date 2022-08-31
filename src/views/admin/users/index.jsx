@@ -15,6 +15,7 @@ const Users = () => {
   const history = useHistory();
   const location = useLocation();
   const [limit, pageLimit] = useState(5);
+  const [isLoading, setIsLoading] = useState(false)
 
   const addQuery = (key, value) => {
     let pathname = location.pathname;
@@ -37,11 +38,13 @@ const Users = () => {
   };
 
   useEffect(() => {
+    setIsLoading(true)
     dispatch(
       getAllUsersAccounts(
         location.search ? location.search : `?limit=${limit}&skip=0`
       )
     );
+    setIsLoading(false)
   }, [location.search]);
 
   const handlePageClick = (offset, pageCount) => {
@@ -58,7 +61,7 @@ const Users = () => {
     console.log('filtered array :', arr)
 
   }
-  
+
 
   return (
     <VStack width={"100%"} mt="5rem" spacing="24px">
@@ -90,7 +93,8 @@ const Users = () => {
         </Fragment>
       )
       : */}
-      {loading ? 
+      {
+      isLoading ? 
       (
       <CircularProgress isIndeterminate={true} />
       )
@@ -107,7 +111,7 @@ const Users = () => {
           <PaginatedItems
             itemsPerPage={limit}
             handlePageClickForApi={handlePageClick}
-            itemsCount={users?.pagination.total}
+            itemsCount={users.pagination.total}
           />
         </Fragment>
       )

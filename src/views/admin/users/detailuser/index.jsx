@@ -36,7 +36,7 @@ const DetailUser = ({ match }) => {
   const dispatch = useDispatch();
   const [addFundObj, setAddFundObj] = useState({
     userId: userDetail?.user?._id,
-    fundAmount: null,
+    fundAmount: userDetail?.account.totalDeposit,
   });
   const toast = useToast();
   const [copyIcon, setCopyIcon] = useState(faCopy);
@@ -88,6 +88,14 @@ const DetailUser = ({ match }) => {
       }, [3000]);
     }
   }, [copyIcon]);
+
+  useEffect(()=>{
+    if(userDetail?.account)
+    setAddFundObj({
+      ...addFundObj,
+        fundAmount: userDetail?.account?.totalDeposit
+    })
+  },[userDetail])
   return (
     <VStack width={"100%"} mt="5rem" spacing={6} alignItems={"flex-start"}>
       {true && (
@@ -310,6 +318,32 @@ const DetailUser = ({ match }) => {
                         dispatch(bypassEmail(userDetail?.user._id, false));
                       } else {
                         dispatch(bypassEmail(userDetail?.user._id, true));
+                      }
+                    }}
+                  />
+                </HStack>
+              </Card>
+
+              <Card py={2}>
+                <HStack width={"100%"} spacing="24px" justifyContent={'space-between'}>
+                  <Text color={textColor} fontSize="md" fontWeight="700">
+                    Networker
+                  </Text>
+                  <Switch
+                    isChecked={false}
+                    id={"id"}
+                    variant="main"
+                    colorScheme="brandScheme"
+                    size="md"
+                    onChange={(val) => {
+                      console.log(
+                        "🚀 ~ file: index.jsx ~ line 85 ~ DetailUser ~ val",
+                        val.target.checked
+                      );
+                      if (userDetail?.user?.activated == true) {
+                        // dispatch(bypassEmail(userDetail?.user._id, false));
+                      } else {
+                        // dispatch(bypassEmail(userDetail?.user._id, true));
                       }
                     }}
                   />

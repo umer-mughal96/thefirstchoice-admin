@@ -120,3 +120,33 @@ export const fundsColumnData = [
 	  accessor: "transactionId",
 	},
   ];
+
+
+
+  export const withdrawColumnData = [
+    {
+      Header: "USERNAME",
+      accessor: "userId.username",
+    },
+    {
+      Header: "DATE",
+      accessor: "createdAt",
+    },
+    {
+      Header: "AMOUNT",
+      accessor: "amount",
+    },
+    {
+      Header: "TRX ID",
+      accessor: "txId",
+    },
+    {
+      Header: "REASON",
+      accessor: 'reason'
+    },
+    {
+      Header: "STATUS",
+      accessor: 'status'
+    }
+    ];
+  

@@ -211,8 +211,11 @@ export const getAllUsersWithdraws = (query) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_USERS_WITHDRAWS_REQUEST})
 		const res = await getAllUsersWithdrawsService(query)
+		console.log('all withdraws::::::>', res)
+		if(res.data.success){
+			dispatch({type: constants.GET_USERS_WITHDRAWS_SUCCESS, payload: res.data})
+		}
 		
-		dispatch({type: constants.GET_USERS_WITHDRAWS_SUCCESS})
 	} catch (err) {
 		dispatch({type: constants.GET_USERS_WITHDRAWS_FAILED})
 		
