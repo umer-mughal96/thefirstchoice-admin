@@ -124,7 +124,7 @@ export const addManualFund = (data, toast) => async(dispacth) =>{
 		const res = await addManualFundService(data);
 		console.log('Manual fund',res)
 		if(res.data.success == true){
-			dispacth({type: constants.ADD_MANUAL_FUND_SUCCESS, payload: ''})
+			dispacth({type: constants.ADD_MANUAL_FUND_SUCCESS})
 			toast({
 				title: "Fund Added",
 				description: "Fund added successfully!",
@@ -136,7 +136,7 @@ export const addManualFund = (data, toast) => async(dispacth) =>{
 		}
 
 	} catch (err) {
-		dispacth({type: constants.ADD_MANUAL_FUND_FAILED, payload: ''})
+		dispacth({type: constants.ADD_MANUAL_FUND_FAILED})
 		toast({
 			title: err?.message,
 			description: err?.message,

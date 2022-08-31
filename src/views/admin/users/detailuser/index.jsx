@@ -29,7 +29,7 @@ import CopyToClipboard from "react-copy-to-clipboard";
 const DetailUser = ({ match }) => {
   const bgColor = useColorModeValue("white", "navy.700");
   const brandStars = useColorModeValue("brand.500", "brand.400");
-  const { userDetail } = useSelector((s) => s.Admin);
+  const { loading ,userDetail } = useSelector((s) => s.Admin);
   const { username } = match.params;
   console.log("first", match.params);
   const textColor = useColorModeValue("secondaryGray.900", "white");
@@ -67,7 +67,12 @@ const DetailUser = ({ match }) => {
     if (addFundObj.userId && addFundObj.fundAmount) {
       console.log("check handler");
       dispatch(addManualFund(addFundObj, toast));
+      setAddFundObj({
+        ...addFundObj,
+        fundAmount: '',
+      })
     }
+    
   };
 
   useEffect(() => {
@@ -147,11 +152,13 @@ const DetailUser = ({ match }) => {
                     mb="24px"
                     fontWeight="500"
                     size="lg"
+                    value={addFundObj.fundAmount}
                     onChange={changeHandler}
                   />
                 </InputGroup>
 
                 <Button
+                isLoading={loading}
                   fontSize="sm"
                   variant="brand"
                   fontWeight="500"
@@ -274,7 +281,7 @@ const DetailUser = ({ match }) => {
                         "🚀 ~ file: index.jsx ~ line 85 ~ DetailUser ~ val",
                         val.target.checked
                       );
-                      if (!val.target.checked) {
+                      if (val.target.checked) {
                         dispatch(unBlockUser(userDetail?.user._id));
                       } else {
                         dispatch(blockUser(userDetail?.user._id));

@@ -17,7 +17,7 @@ export default function GeneralInformation(props) {
     "unset"
   );
 
-  const { userDetail } = useSelector((s) => s.Admin);
+  const { loading,userDetail } = useSelector((s) => s.Admin);
 
   return (
     <Card mb={{ base: "0px", "2xl": "20px" }} {...rest}>
