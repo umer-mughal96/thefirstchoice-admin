@@ -90,7 +90,7 @@ import {
                             <Tr {...row.getRowProps()} key={index}>
                                 {row.cells.map((cell, index) => {
                                     let data = "";
-                                    if (cell.column.Header === "TICKET NO") {
+                                    if (cell.column.Header === "USERNAME") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
                                                 {cell.value}
@@ -104,12 +104,12 @@ import {
                                                     h='24px'
                                                     me='5px'
                                                     color={
-                                                        cell.value
+                                                        cell.value == 'approved'
                                                             ? "green.500"
                                                             :  "red.500"
                                                     }
                                                     as={
-                                                        cell.value
+                                                        cell.value == 'approved'
                                                             ? MdCheckCircle
                                                             :
                                                             MdCancel
@@ -126,7 +126,7 @@ import {
                                                 {cell.value}
                                             </Text>
                                         );
-                                    } else if (cell.column.Header === "ACTION") {
+                                    } else if (cell.column.Header === "TICKET NO") {
                                         data = (
                                             <Text color={textColor} fontSize='sm' fontWeight='700'>
                                                 {cell.value}

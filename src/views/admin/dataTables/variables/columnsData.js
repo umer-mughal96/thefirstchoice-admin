@@ -149,4 +149,24 @@ export const fundsColumnData = [
       accessor: 'status'
     }
     ];
+
+
+    export const userSupportColumnData = [
+      {
+        Header: "USERNAME",
+        accessor: "userId.username",
+      },
+      {
+        Header: "DATE",
+        accessor: "createdAt",
+      },
+      {
+        Header: "TICKET NO",
+        accessor: "ticketNumber",
+      },
+      {
+        Header: "STATUS",
+        accessor: 'status'
+      }
+      ];
   

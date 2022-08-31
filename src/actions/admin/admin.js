@@ -261,8 +261,10 @@ export const getAllUsersTickets = (query) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_USERS_TICKETS_REQUEST})
 		const res = await getAllUsersTicketsService(query)
-
-		dispatch({type: constants.GET_USERS_TICKETS_SUCCESS})
+		console.log("🚀 ~ file: admin.js ~ line 264 ~ getAllUsersTickets ~ res", res)
+		if(res.data.success){
+			dispatch({type: constants.GET_USERS_TICKETS_SUCCESS, payload: res.data})
+		}
 
 	} catch (err) {
 		dispatch({type: constants.GET_USERS_TICKETS_FAILED})
