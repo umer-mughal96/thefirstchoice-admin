@@ -1,4 +1,4 @@
-import { Box, Button, Stack, Text, Textarea, VStack } from '@chakra-ui/react';
+import { Box, Button, HStack, Stack, Text, Textarea, VStack } from '@chakra-ui/react';
 import { useColorModeValue } from '@chakra-ui/system';
 import { faCheck, faReply } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -60,14 +60,25 @@ const TicketDetail = ({match}, props) => {
             boxShadow={bShadow}
             {...rest}
           >
+            <HStack spacing={4}>
             <Box display={"flex"} flexDirection={"column"} gap={4}>
               <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
-                Username
+                Ticket ID
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
                 {id}
               </Text>
             </Box>
+
+            <Box display={"flex"} flexDirection={"column"} gap={4}>
+              <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
+                Question?
+              </Text>
+              <Text color={textColorPrimary} fontWeight="500" fontSize="md">
+                ""
+              </Text>
+            </Box>
+            </HStack>
 
             <Box display={"flex"} flexDirection={"row"} gap={6} alignItems={'center'}>
             

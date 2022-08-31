@@ -21,11 +21,13 @@ import {
   import Card from "../../../../../components/card/Card";
   // Assets
   import {MdCheckCircle, MdCancel} from "react-icons/md";
+import { useHistory } from "react-router-dom/cjs/react-router-dom";
   const WithdrawTable
    = (props) => {
     const {columnsData, tableData} = props;
     const columns = useMemo(() => columnsData, [columnsData]);
     const data = useMemo(() => tableData, [tableData]);
+    const history = useHistory();
     const tableInstance = useTable(
         {
             columns,
@@ -92,8 +94,9 @@ import {
                                 {row.cells.map((cell, index) => {
                                     let data = "";
                                     if (cell.column.Header === "USERNAME") {
+                                        console.log('cell vallue', cell)
                                         data = (
-                                            <Text color={textColor} fontSize='sm' fontWeight='700'>
+                                            <Text color={textColor} fontSize='sm' fontWeight='700' onClick={() => history.push(`/admin/withdraw/${cell.row.original._id}`)}>
                                                 {cell.value}
                                             </Text>
                                         );
@@ -154,8 +157,6 @@ import {
                                                         cell.value == "approved"
                                                              ? MdCheckCircle
                                                              :MdCancel
-                                                            
-                                                            
                                                             
                                                     }
                                                 />

@@ -11,10 +11,11 @@ const WithdrawDetail = ({match}, props) => {
     "0px 18px 40px rgb(112 144 176 / 12%)",
     "unset"
   );
+  const buttonBg = useColorModeValue("#422AFB","#7551FF")
 
   const textColorSecondary = "gray.400";
   const { ...rest } = props;
-  const { username } = match.params;
+  const { id } = match.params;
 
   const [approveDisapproveObj, setApproveDispproveObj] = useState({
     withdrawId: '',
@@ -65,10 +66,10 @@ const WithdrawDetail = ({match}, props) => {
           >
             <Box display={"flex"} flexDirection={"column"} gap={4}>
               <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
-                Username
+                Withdrawl ID
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
-                {username}
+                {id}
               </Text>
             </Box>
 
@@ -130,10 +131,11 @@ const WithdrawDetail = ({match}, props) => {
                 
               />
               <Button
-                colorScheme="white"
+                
+                color={"white"}
                 border={"none"}
                 variant="outline"
-                background={"#7551ff"}
+                background={buttonBg}
                 onClick={()=> submitHandler()}
               >
                 Submit

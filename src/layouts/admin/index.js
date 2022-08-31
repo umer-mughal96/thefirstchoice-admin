@@ -187,9 +187,9 @@ export default function Dashboard(props) {
 									<Route path={`${url}/funds`} component={Funds} />
 									<Route path={`${url}/fund/:id`} component={DetailFund} />
 									<Route path={`${url}/withdraws`} component={Withdraw} />
-									<Route path={`${url}/withdraw/:username`} component={WithdrawDetail} />
+									<Route path={`${url}/withdraw/:id`} component={WithdrawDetail} />
 									<Route path={`${url}/user-supports`} component={UserSupport} />
-									<Route path={`${url}/user-support/:id`} component={TicketDetail} />
+									<Route path={`${url}/ticket/:id`} component={TicketDetail} />
 								</>
 							)}
 						/>
