@@ -38,6 +38,14 @@ export const Admin = (state = iniitialState, action) => {
           user: { ...state.userDetail.user, blocked: true },
         },
       };
+	  case adminConstants.UPDATE_NETWORK_STATUS:
+		return {
+		  ...state,
+		  userDetail: {
+			...state.userDetail,
+			membership: { ...state.userDetail.membership, network: payload.networker },
+		  },
+		};
     case adminConstants.UNBLOCK_USER_SUCCESS:
       return {
         ...state,

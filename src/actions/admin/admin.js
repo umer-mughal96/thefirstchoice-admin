@@ -15,6 +15,7 @@ import { getAllUsersTicketsService } from "services/admin/admin";
 import { getUserAllTicketsService } from "services/admin/admin";
 import { approveDisapproveWithdrawService } from "services/admin/admin";
 import { replyTicketService } from "services/admin/admin";
+import {updateNetworkerService} from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -77,6 +78,19 @@ export const blockUser = (id) => async (dispatch) => {
 		const res = await blockUserService(obj)
 		if (res.data.success == true) {
 			dispatch({type: constants.BLOCK_USER_SUCCESS, payload: id})
+		}
+	} catch (err) {
+		
+		dispatch({type: constants.BLOCK_USER_FAILED})
+	}
+};
+
+export const addNetoworker = (data) => async (dispatch) => {
+	try {
+
+		const res = await updateNetworkerService(data)
+		if (res.data.success == true) {
+			dispatch({type: constants.UPDATE_NETWORK_STATUS, payload: data})
 		}
 	} catch (err) {
 		

@@ -25,11 +25,12 @@ import { addManualFund } from "actions/admin/admin";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCopy } from "@fortawesome/free-solid-svg-icons";
 import CopyToClipboard from "react-copy-to-clipboard";
+import {addNetoworker} from "actions/admin/admin";
 
 const DetailUser = ({ match }) => {
   const bgColor = useColorModeValue("white", "navy.700");
   const brandStars = useColorModeValue("brand.500", "brand.400");
-  const { loading ,userDetail } = useSelector((s) => s.Admin);
+  const { loading, userDetail } = useSelector((s) => s.Admin);
   const { username } = match.params;
   console.log("first", match.params);
   const textColor = useColorModeValue("secondaryGray.900", "white");
@@ -69,10 +70,9 @@ const DetailUser = ({ match }) => {
       dispatch(addManualFund(addFundObj, toast));
       setAddFundObj({
         ...addFundObj,
-        fundAmount: '',
-      })
+        fundAmount: "",
+      });
     }
-    
   };
 
   useEffect(() => {
@@ -89,13 +89,13 @@ const DetailUser = ({ match }) => {
     }
   }, [copyIcon]);
 
-  useEffect(()=>{
-    if(userDetail?.account)
-    setAddFundObj({
-      ...addFundObj,
-        fundAmount: userDetail?.account?.totalDeposit
-    })
-  },[userDetail])
+  useEffect(() => {
+    if (userDetail?.account)
+      setAddFundObj({
+        ...addFundObj,
+        fundAmount: userDetail?.account?.totalDeposit,
+      });
+  }, [userDetail]);
   return (
     <VStack width={"100%"} mt="5rem" spacing={6} alignItems={"flex-start"}>
       {true && (
@@ -166,7 +166,7 @@ const DetailUser = ({ match }) => {
                 </InputGroup>
 
                 <Button
-                isLoading={loading}
+                  isLoading={loading}
                   fontSize="sm"
                   variant="brand"
                   fontWeight="500"
@@ -188,7 +188,11 @@ const DetailUser = ({ match }) => {
               p={"20px"}
               alignItems={"flex-start"}
             >
-              <HStack justifyContent={"space-between"} width={"100%"} alignItems={'flex-start'}>
+              <HStack
+                justifyContent={"space-between"}
+                width={"100%"}
+                alignItems={"flex-start"}
+              >
                 <VStack
                   width={{ base: "67.5%", md: "75%" }}
                   alignItems={"flex-start"}
@@ -274,7 +278,11 @@ const DetailUser = ({ match }) => {
                 </VStack>
               </HStack>
               <Card py={2}>
-                <HStack width={"100%"} spacing="24px" justifyContent={'space-between'}>
+                <HStack
+                  width={"100%"}
+                  spacing="24px"
+                  justifyContent={"space-between"}
+                >
                   <Text color={textColor} fontSize="md" fontWeight="700">
                     Block User
                   </Text>
@@ -299,7 +307,11 @@ const DetailUser = ({ match }) => {
                 </HStack>
               </Card>
               <Card py={2}>
-                <HStack width={"100%"} spacing="24px" justifyContent={'space-between'}>
+                <HStack
+                  width={"100%"}
+                  spacing="24px"
+                  justifyContent={"space-between"}
+                >
                   <Text color={textColor} fontSize="md" fontWeight="700">
                     Bypass Email
                   </Text>
@@ -310,10 +322,6 @@ const DetailUser = ({ match }) => {
                     colorScheme="brandScheme"
                     size="md"
                     onChange={(val) => {
-                      console.log(
-                        "🚀 ~ file: index.jsx ~ line 85 ~ DetailUser ~ val",
-                        val.target.checked
-                      );
                       if (userDetail?.user?.activated == true) {
                         dispatch(bypassEmail(userDetail?.user._id, false));
                       } else {
@@ -323,32 +331,45 @@ const DetailUser = ({ match }) => {
                   />
                 </HStack>
               </Card>
-
-              <Card py={2}>
-                <HStack width={"100%"} spacing="24px" justifyContent={'space-between'}>
-                  <Text color={textColor} fontSize="md" fontWeight="700">
-                    Networker
-                  </Text>
-                  <Switch
-                    isChecked={false}
-                    id={"id"}
-                    variant="main"
-                    colorScheme="brandScheme"
-                    size="md"
-                    onChange={(val) => {
-                      console.log(
-                        "🚀 ~ file: index.jsx ~ line 85 ~ DetailUser ~ val",
-                        val.target.checked
-                      );
-                      if (userDetail?.user?.activated == true) {
-                        // dispatch(bypassEmail(userDetail?.user._id, false));
-                      } else {
-                        // dispatch(bypassEmail(userDetail?.user._id, true));
-                      }
-                    }}
-                  />
-                </HStack>
-              </Card>
+              {userDetail?.membership && (
+                <Card py={2}>
+                  <HStack
+                    width={"100%"}
+                    spacing="24px"
+                    justifyContent={"space-between"}
+                  >
+                    <Text color={textColor} fontSize="md" fontWeight="700">
+                      Networker
+                    </Text>
+                    <Switch
+                      isChecked={userDetail?.membership.network}
+                      id={"id"}
+                      variant="main"
+                      colorScheme="brandScheme"
+                      size="md"
+                      onChange={(val) => {
+                        if (userDetail?.membership?.network == false) {
+                          dispatch(
+                            addNetoworker({
+                              id: userDetail?.membership._id,
+                              roiStart: true,
+                              networker: true,
+                            })
+                          );
+                        } else {
+                          dispatch(
+                            addNetoworker({
+                              id: userDetail?.membership._id,
+                              roiStart: false,
+                              networker: false,
+                            })
+                          );
+                        }
+                      }}
+                    />
+                  </HStack>
+                </Card>
+              )}
             </Stack>
 
             {/* <VStack>
