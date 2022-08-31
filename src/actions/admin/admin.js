@@ -9,6 +9,12 @@ import { bypassEmailService } from "services/admin/admin";
 import { approveFundService } from "services/admin/admin";
 import { addManualFundService } from "services/admin/admin";
 import { approveDisapproveFundService } from "services/admin/admin";
+import { getAllUsersWithdrawsService } from "services/admin/admin";
+import { getUserAllWithdrawsService } from "services/admin/admin";
+import { getAllUsersTicketsService } from "services/admin/admin";
+import { getUserAllTicketsService } from "services/admin/admin";
+import { approveDisapproveWithdrawService } from "services/admin/admin";
+import { replyTicketService } from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -114,9 +120,11 @@ export const bypassEmail = (id, activated) => async (dispatch) => {
 
 export const addManualFund = (data, toast) => async(dispacth) =>{
 	try {
+		dispacth({type: constants.ADD_MANUAL_FUND_REQUEST})
 		const res = await addManualFundService(data);
 		console.log('Manual fund',res)
 		if(res.data.success == true){
+			dispacth({type: constants.ADD_MANUAL_FUND_SUCCESS, payload: ''})
 			toast({
 				title: "Fund Added",
 				description: "Fund added successfully!",
@@ -128,6 +136,7 @@ export const addManualFund = (data, toast) => async(dispacth) =>{
 		}
 
 	} catch (err) {
+		dispacth({type: constants.ADD_MANUAL_FUND_FAILED, payload: ''})
 		toast({
 			title: err?.message,
 			description: err?.message,
@@ -142,11 +151,12 @@ export const addManualFund = (data, toast) => async(dispacth) =>{
 
 export const approveFund = (data, toast , responseHandler) => async(dispacth) =>{
 	try {
+		dispacth({type: constants.FUND_APPROVED_REQUEST})
 		const res = await approveDisapproveFundService(data);
 		console.log('approvefund',res)
 		if(res.data.success == true){
 			responseHandler('approve')
-			console.log('test1')
+			dispacth({type: constants.FUND_APPROVED_SUCCESS, payload: data})
 			toast({
 				title: "Fund Approved",
 				description: "Fund approved successfully!",
@@ -158,6 +168,7 @@ export const approveFund = (data, toast , responseHandler) => async(dispacth) =>
 		}
 
 	} catch (err) {
+		dispacth({type: constants.FUND_APPROVED_FAILED, payload: ''})
 		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
 		
 	}
@@ -166,11 +177,12 @@ export const approveFund = (data, toast , responseHandler) => async(dispacth) =>
 
 export const disapproveFund = (data, toast, responseHandler) => async(dispacth) =>{
 	try {
+		dispacth({type: constants.FUND_DISAPPROVED_REQUEST})
 		const res = await approveDisapproveFundService(data);
 		console.log('disapprovefund',res)
 		if(res.data.success == true){
 			responseHandler('disapprove')
-			console.log('test1')
+			dispacth({type: constants.FUND_DISAPPROVED_SUCCESS, payload: data})
 			toast({
 				title: "Fund Cancelled",
 				description: "Fund cancelled successfully!",
@@ -182,6 +194,7 @@ export const disapproveFund = (data, toast, responseHandler) => async(dispacth) 
 		}
 
 	} catch (err) {
+		dispacth({type: constants.FUND_DISAPPROVED_FAILED})
 		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
 		toast({
 			title: err?.message,
@@ -191,5 +204,90 @@ export const disapproveFund = (data, toast, responseHandler) => async(dispacth) 
 			isClosable: true,
 			position: "top",
 		  });
+	}
+}
+
+
+
+export const getAllUsersWithdraws = (query) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_USERS_WITHDRAWS_REQUEST})
+		const res = await getAllUsersWithdrawsService(query)
+		
+		dispatch({type: constants.GET_USERS_WITHDRAWS_SUCCESS})
+	} catch (err) {
+		dispatch({type: constants.GET_USERS_WITHDRAWS_FAILED})
+		
+	}
+};
+
+export const getUserAllWithdraws = (query) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_REQUEST})
+		const res = await getUserAllWithdrawsService(query)
+
+		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_SUCCESS})
+	} catch (err) {
+		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_FAILED})
+	}
+};
+
+export const approveWithdraw = (data) => async (dispatch) =>{
+	try {
+		dispatch({type: constants.WITHDRAW_APPROVED_REQUEST})
+		const res = await approveDisapproveWithdrawService(data)
+		
+		dispatch({type: constants.WITHDRAW_APPROVED_SUCCESS})
+	} catch (err) {
+		dispatch({type: constants.WITHDRAW_APPROVED_FAILED})
+	}
+}
+
+export const disapproveWithdraw = (data) => async (dispatch) =>{
+	try {
+		dispatch({type: constants.WITHDRAW_DISAPPROVED_REQUEST})
+		const res = await approveDisapproveWithdrawService(data)
+
+		dispatch({type: constants.WITHDRAW_DISAPPROVED_SUCCESS})
+	} catch (err) {
+		dispatch({type: constants.WITHDRAW_DISAPPROVED_FAILED})	
+	}
+}
+
+
+
+export const getAllUsersTickets = (query) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_USERS_TICKETS_REQUEST})
+		const res = await getAllUsersTicketsService(query)
+
+		dispatch({type: constants.GET_USERS_TICKETS_SUCCESS})
+
+	} catch (err) {
+		dispatch({type: constants.GET_USERS_TICKETS_FAILED})
+		
+	}
+};
+
+export const getUserAllTickets = (query) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_USER_ALL_TICKETS_REQUEST})
+		const res = await getUserAllTicketsService(query)
+		
+		dispatch({type: constants.GET_USER_ALL_TICKETS_SUCCESS})
+	} catch (err) {
+		dispatch({type: constants.GET_USER_ALL_TICKETS_FAILED})
+		
+	}
+};
+
+export const ticketReply = (data) => async (dispatch) =>{
+	try {
+		dispatch({type: constants.REPLY_TICKET_REQUEST})
+		const res = await replyTicketService(data)
+		
+		dispatch({type: constants.REPLY_TICKET_SUCCESS})
+	} catch (err) {
+		dispatch({type: constants.REPLY_TICKET_FAILED})
 	}
 }

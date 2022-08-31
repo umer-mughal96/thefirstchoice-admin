@@ -11,4 +11,13 @@ export const bypassEmailService = (data) =>  axios.post(`/api/v1/admin/email-byp
 
 export const addManualFundService = (data) =>  axios.post(`/api/v1/admin/add/fund-manually`,data);
 export const approveDisapproveFundService = (data) =>  axios.post(`/api/v1/admin/approve-fund`,data);
-// export const disapproveFundService = (data) =>  axios.post(`/api/v1/admin/`,data);
+
+
+export const getAllUsersWithdrawsService = (query) =>  axios.get(`/api/v1/admin/withdraws${query}`)
+export const getUserAllWithdrawsService = (query) =>  axios.get(`/api/v1/admin/withdraws${query}`)
+export const approveDisapproveWithdrawService = (data) =>  axios.post(`/api/v1/admin/approve-withdraw`,data);
+
+export const getAllUsersTicketsService = (query) =>  axios.get(`/api/v1/admin/user-support${query}`)
+export const getUserAllTicketsService = (query) =>  axios.get(`/api/v1/admin/user-support${query}`)
+export const replyTicketService = (data) =>  axios.post(`/api/v1/admin/user-support`,data);
+
