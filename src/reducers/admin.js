@@ -6,8 +6,6 @@ const iniitialState = {
   funds: null,
   error: null,
   userDetail: null,
-  fundApproved: null,
-  fundDisapproved: null,
 };
 
 export const Admin = (state = iniitialState, action) => {
@@ -76,7 +74,6 @@ export const Admin = (state = iniitialState, action) => {
       return {
         ...state,
         loading: false,
-        fundApproved: payload,
       };
 
     case adminConstants.FUND_DISAPPROVED_SUCCESS:

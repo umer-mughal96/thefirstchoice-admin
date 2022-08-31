@@ -11,7 +11,7 @@ import {
 import Card from "components/card/Card";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCross, faXmark } from "@fortawesome/free-solid-svg-icons";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { approveFund } from "actions/admin/admin";
 import { disapproveFund } from "actions/admin/admin";
 
@@ -39,12 +39,10 @@ const DetailFund = ({ match }, props) => {
   const [ifFundApproved, setIfFundApproved] = useState('');
   const dispatch = useDispatch();
   console.log('fund Obj::::::', ifFundApproved)
+  const {loading ,fundApproved, funds} = useSelector(s => s.Admin)
+  console.log("🚀 ~ file: index.jsx ~ line 43 ~ DetailFund ~ fundApproved", fundApproved)
   
 
-  const responseHandler = (obj) =>{
-    console.log(obj)
-    setIfFundApproved(obj)
-  }
   
   const approveHandler = () => {
     setApproveDisapproveFundObj({ 
@@ -52,7 +50,7 @@ const DetailFund = ({ match }, props) => {
     })
     
     if(approveDisapproveFundObj.status == 'approved'){
-    dispatch(approveFund(approveDisapproveFundObj, toast, responseHandler));
+    dispatch(approveFund(approveDisapproveFundObj, toast));
   }
   };
 
@@ -68,12 +66,22 @@ const DetailFund = ({ match }, props) => {
     
     approveDisapproveFundObj['reason'] = disapproveReason;
     if(id && approveDisapproveFundObj.reason && approveDisapproveFundObj.status === 'cancelled'){
-      dispatch(disapproveFund(approveDisapproveFundObj, toast, responseHandler))
+      dispatch(disapproveFund(approveDisapproveFundObj, toast))
     }
     setDisapproveState(false)
     
     
   };
+
+  useEffect(()=>{
+    if(funds){
+      let userObj = funds?.funds?.filter(u => u._id.includes(id))
+      console.log("🚀 ~ file: index.jsx ~ line 79 ~ useEffect ~ status", userObj)
+      if(userObj){
+        setIfFundApproved(userObj?.map(obj => obj.status))
+      }
+    }
+  },[funds])
   
   console.log("🚀 ~ file: index.jsx ~ line 4 ~ DetailFund ~ match", match);
   return (
@@ -107,7 +115,7 @@ const DetailFund = ({ match }, props) => {
             </Box>
 
             <Box display={"flex"} flexDirection={"row"} gap={6} alignItems={'center'}>
-              {ifFundApproved == 'approve' ? <Text>Approved</Text> : ifFundApproved == 'disapprove' ? <Text>Canceled</Text> : 
+              {ifFundApproved == 'approved' ? <Text>Approved</Text> : ifFundApproved == 'cancelled' ? <Text>Canceled</Text> : 
               <>
               <VStack>
                 <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
@@ -115,6 +123,7 @@ const DetailFund = ({ match }, props) => {
                 </Text>
 
                 <Button
+                isLoading={loading}
                   colorScheme="green"
                   variant="outline"
                   onClick={approveHandler}
@@ -127,6 +136,7 @@ const DetailFund = ({ match }, props) => {
                   Disapprove
                 </Text>
                 <Button
+                isLoading={loading}
                   colorScheme="red"
                   variant="outline"
                   onClick={disapproveHandler}
@@ -159,6 +169,7 @@ const DetailFund = ({ match }, props) => {
                 
               />
               <Button
+              isLoading={loading}
                 colorScheme="white"
                 border={"none"}
                 variant="outline"

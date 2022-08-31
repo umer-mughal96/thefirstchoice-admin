@@ -149,14 +149,13 @@ export const addManualFund = (data, toast) => async(dispacth) =>{
 	}
 }
 
-export const approveFund = (data, toast , responseHandler) => async(dispacth) =>{
+export const approveFund = (data, toast) => async(dispacth) =>{
 	try {
 		dispacth({type: constants.FUND_APPROVED_REQUEST})
 		const res = await approveDisapproveFundService(data);
 		console.log('approvefund',res)
 		if(res.data.success == true){
-			responseHandler('approve')
-			dispacth({type: constants.FUND_APPROVED_SUCCESS, payload: data})
+			dispacth({type: constants.FUND_APPROVED_SUCCESS})
 			toast({
 				title: "Fund Approved",
 				description: "Fund approved successfully!",
@@ -175,14 +174,13 @@ export const approveFund = (data, toast , responseHandler) => async(dispacth) =>
 }
 
 
-export const disapproveFund = (data, toast, responseHandler) => async(dispacth) =>{
+export const disapproveFund = (data, toast) => async(dispacth) =>{
 	try {
 		dispacth({type: constants.FUND_DISAPPROVED_REQUEST})
 		const res = await approveDisapproveFundService(data);
 		console.log('disapprovefund',res)
 		if(res.data.success == true){
-			responseHandler('disapprove')
-			dispacth({type: constants.FUND_DISAPPROVED_SUCCESS, payload: data})
+			dispacth({type: constants.FUND_DISAPPROVED_SUCCESS})
 			toast({
 				title: "Fund Cancelled",
 				description: "Fund cancelled successfully!",
