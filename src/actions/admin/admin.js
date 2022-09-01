@@ -152,7 +152,7 @@ export const addManualFund = (data, toast) => async(dispacth) =>{
 	} catch (err) {
 		dispacth({type: constants.ADD_MANUAL_FUND_FAILED})
 		toast({
-			title: err?.message,
+			title: 'Request Failed',
 			description: err?.message,
 			status: "error",
 			duration: 3000,
@@ -182,6 +182,14 @@ export const approveFund = (data, toast) => async(dispacth) =>{
 
 	} catch (err) {
 		dispacth({type: constants.FUND_APPROVED_FAILED, payload: ''})
+		toast({
+			title: 'Request Failed',
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
 		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
 		
 	}
@@ -209,7 +217,7 @@ export const disapproveFund = (data, toast) => async(dispacth) =>{
 		dispacth({type: constants.FUND_DISAPPROVED_FAILED})
 		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
 		toast({
-			title: err?.message,
+			title: 'Request Failed',
 			description: err?.message,
 			status: "error",
 			duration: 3000,
@@ -247,24 +255,40 @@ export const getUserAllWithdraws = (query) => async (dispatch) => {
 	}
 };
 
-export const approveWithdraw = (data) => async (dispatch) =>{
+export const approveWithdraw = (data, toast) => async (dispatch) =>{
 	try {
 		dispatch({type: constants.WITHDRAW_APPROVED_REQUEST})
 		const res = await approveDisapproveWithdrawService(data)
 		
 		dispatch({type: constants.WITHDRAW_APPROVED_SUCCESS})
 	} catch (err) {
+		toast({
+			title: 'Request Failed',
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
 		dispatch({type: constants.WITHDRAW_APPROVED_FAILED})
 	}
 }
 
-export const disapproveWithdraw = (data) => async (dispatch) =>{
+export const disapproveWithdraw = (data, toast) => async (dispatch) =>{
 	try {
 		dispatch({type: constants.WITHDRAW_DISAPPROVED_REQUEST})
 		const res = await approveDisapproveWithdrawService(data)
 
 		dispatch({type: constants.WITHDRAW_DISAPPROVED_SUCCESS})
 	} catch (err) {
+		toast({
+			title: 'Request Failed',
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
 		dispatch({type: constants.WITHDRAW_DISAPPROVED_FAILED})	
 	}
 }
@@ -301,14 +325,32 @@ export const getUserAllTickets = (id) => async (dispatch) => {
 	}
 };
 
-export const ticketReply = (data) => async (dispatch) =>{
+export const ticketReply = (data, toast) => async (dispatch) =>{
 	try {
 		dispatch({type: constants.REPLY_TICKET_REQUEST})
 		const res = await replyTicketService(data)
 		console.log("🚀 ~ file: admin.js ~ line 294 ~ ticketReply ~ res", res)
+		if(res.data.success){
+			toast({
+				title: 'Ticket Reply',
+				description: 'Ticket replied successfully',
+				status: "success",
+				duration: 3000,
+				isClosable: true,
+				position: "top",
+			  });
+			  dispatch({type: constants.REPLY_TICKET_SUCCESS})
+		}
 		
-		dispatch({type: constants.REPLY_TICKET_SUCCESS})
 	} catch (err) {
+		toast({
+			title: 'Request Failed',
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
 		dispatch({type: constants.REPLY_TICKET_FAILED})
 	}
 }

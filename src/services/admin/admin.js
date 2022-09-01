@@ -15,7 +15,7 @@ export const approveDisapproveFundService = (data) =>  axios.post(`/api/v1/admin
 
 export const getAllUsersWithdrawsService = (query) =>  axios.get(`/api/v1/admin/all-withdraws${query}&limit=5`)
 export const getUserAllWithdrawsService = (query) =>  axios.get(`/api/v1/admin/withdraw${query}`)
-export const approveDisapproveWithdrawService = (data) =>  axios.post(`/api/v1/admin/approve-withdraw`,data);
+export const approveDisapproveWithdrawService = (data) =>  axios.patch(`/api/v1/admin/withdraw-status`,data);
 
 export const getAllUsersTicketsService = (query) =>  axios.get(`/api/v1/admin/all-tickets${query}&limit=5`)
 export const getUserAllTicketsService = (query) =>  axios.get(`/api/v1/admin/ticket${query}`)

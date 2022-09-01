@@ -1,4 +1,4 @@
-import { Box, Button, HStack, Stack, Text, Textarea, VStack } from '@chakra-ui/react';
+import { Box, Button, HStack, Stack, Text, Textarea, useToast, VStack } from '@chakra-ui/react';
 import { useColorModeValue } from '@chakra-ui/system';
 import { faCheck, faReply } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -15,16 +15,18 @@ const TicketDetail = ({match}, props) => {
     "0px 18px 40px rgb(112 144 176 / 12%)",
     "unset"
   );
+  const buttonBg = useColorModeValue("#422AFB", "#7551FF");
 
   const textColorSecondary = "gray.400";
   const { ...rest } = props;
   const { id } = match.params;
   const dispacth = useDispatch()
   const {ticketDetail} = useSelector(s => s.Admin);
+  const toast = useToast();
 
   const [replyTicketObj, setReplyTicketObj] = useState({
     ticketNumber: null,
-    text: null
+    text: ''
   })
   console.log("🚀 ~ file: index.js ~ line 28 ~ TicketDetail ~ replyTicketObj", replyTicketObj)
 
@@ -37,9 +39,24 @@ const TicketDetail = ({match}, props) => {
   }
 
   const submitHandler = () =>{
-    if(replyTicketObj.ticketNumber && replyTicketObj.text){
-      dispacth(ticketReply(replyTicketObj))
+    if(replyTicketObj.ticketNumber){
+      if(replyTicketObj.text == ''){
+      toast({
+        title: 'Reply Message',
+        description: 'Reply Message should not be empty!',
+        status: "error",
+        duration: 3000,
+        isClosable: true,
+        position: "top",
+        });
+      }else{
+        dispacth(ticketReply(replyTicketObj, toast))
+        setReplyTicketObj({
+          ...replyTicketObj, text: ''
+        })
+      }
     }
+    
   }
 
   useEffect(()=>{
@@ -153,11 +170,11 @@ const TicketDetail = ({match}, props) => {
                 
               />
               <Button
-                colorScheme="white"
+                color="white"
                 border={"none"}
                 variant="outline"
-                background={"#7551ff"}
-                onClick={()=> submitHandler()}
+                background={buttonBg}
+                onClick={submitHandler}
               >
                 Submit
               </Button>

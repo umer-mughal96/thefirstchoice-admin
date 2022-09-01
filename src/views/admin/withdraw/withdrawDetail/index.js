@@ -7,13 +7,15 @@ import {
   Textarea,
   useColorModeValue,
   VStack,
+  useToast
 } from "@chakra-ui/react";
 import { faCheck, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { disapproveWithdraw } from "actions/admin/admin";
 import { approveWithdraw } from "actions/admin/admin";
 import Card from "components/card/Card";
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 const WithdrawDetail = ({ match }, props) => {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
@@ -28,28 +30,23 @@ const WithdrawDetail = ({ match }, props) => {
   const { ...rest } = props;
   const { id } = match.params;
   const disaptch = useDispatch()
+  const toast = useToast();
+  const {withdraws} = useSelector(s => s.Admin)
 
-  const [approveDisapproveObj, setApproveDispproveObj] = useState({
+  const [approveObj, setApproveObj] = useState({
     sn: null,
-    status: null,
+    status: 'approved',
     trxId: null,
-    reason: null,
   });
+
+  const [disapproveObj, setDisapproveObj] = useState({
+    sn: null,
+    status: 'cancelled',
+    reason: null,
+  })
   const [showReplyDialog, setShowReplyDialog] = useState(false);
   const [ifFundApproved, setIfFundApproved] = useState("");
 
-  const submitHandler = (status) => {
-    if(status == 'approved'){
-      setApproveDispproveObj({
-        ...approveDisapproveObj, status : status
-      })
-      console.log(approveDisapproveObj)
-      // disaptch(approveWithdraw(approveDisapproveObj))
-    }
-    if(status == 'cancelled'){
-
-    }
-  };
 
   const approveDialog = () => {
     setShowReplyDialog("approve");
@@ -59,14 +56,61 @@ const WithdrawDetail = ({ match }, props) => {
     setShowReplyDialog("disapprove");
   };
 
-  useEffect(()=>{
-    if(id){
+  const approveHandler = () =>{
+    console.log(approveObj)
+    if(approveObj.sn && approveObj.status){
+      if(approveObj.trxId == null){
+        toast({
+          title: 'Transaction ID',
+          description: 'Transaction ID should not be empty!',
+          status: "error",
+          duration: 3000,
+          isClosable: true,
+          position: "top",
+          });
+      }else{
+        disaptch(approveWithdraw(approveObj, toast))
+      }
       
     }
-    setApproveDispproveObj({
-      ...approveDisapproveObj, sn : id
-    })
-  },[])
+  }
+
+  const disapproveHandler = () =>{
+    console.log(disapproveObj)
+    if(disapproveObj.sn && disapproveObj.status){
+      if(disapproveObj.reason == null){
+        toast({
+          title: 'Reason',
+          description: 'Reason should not be empty!',
+          status: "error",
+          duration: 3000,
+          isClosable: true,
+          position: "top",
+          });
+      }else{
+        disaptch(disapproveWithdraw(disapproveObj, toast))
+      }
+      
+    }
+  }
+
+
+  useEffect(()=>{
+    if(withdraws){
+      let userObj = withdraws?.withdraws?.find(u => u._id.includes(id))
+      console.log("🚀 ~ file: index.jsx ~ line 79 ~ useEffect ~ status", userObj)
+    
+      if(userObj){
+        setIfFundApproved(userObj?.status)
+        setApproveObj({
+          ...approveObj, sn : userObj?.serialNumber
+        })
+        setDisapproveObj({
+          ...disapproveObj, sn : userObj?.serialNumber
+        })
+      }
+    }
+  },[withdraws])
 
   return (
     <Stack
@@ -110,9 +154,9 @@ const WithdrawDetail = ({ match }, props) => {
               gap={6}
               alignItems={"center"}
             >
-              {ifFundApproved == "approve" ? (
+              {ifFundApproved == "approved" ? (
                 <Text>Approved</Text>
-              ) : ifFundApproved == "disapprove" ? (
+              ) : ifFundApproved == "cancelled" ? (
                 <Text>Canceled</Text>
               ) : (
                 <>
@@ -178,7 +222,7 @@ const WithdrawDetail = ({ match }, props) => {
                 mb="24px"
                 fontWeight="500"
                 size="lg"
-                onChange={(e)=> setApproveDispproveObj({ ...approveDisapproveObj, trxId: e.target.value })}
+                onChange={(e)=> setApproveObj({ ...approveObj, trxId: e.target.value })}
 
               />
               <Button
@@ -186,7 +230,7 @@ const WithdrawDetail = ({ match }, props) => {
                 border={"none"}
                 variant="outline"
                 background={buttonBg}
-                onClick={() => submitHandler('approved')}
+                onClick={approveHandler}
               >
                 Submit
               </Button>
@@ -203,11 +247,11 @@ const WithdrawDetail = ({ match }, props) => {
             >
               <Text>Reason</Text>
               <Textarea
-                value={approveDisapproveObj.msg}
+                value={disapproveObj.reason}
                 onChange={(e) =>
-                  setApproveDispproveObj({
-                    ...approveDisapproveObj,
-                    reason: e.target.value,
+                  setDisapproveObj({
+                    ...disapproveObj,
+                    reason: e.target.value
                   })
                 }
                 placeholder="Reply to Decline!..."
@@ -219,7 +263,7 @@ const WithdrawDetail = ({ match }, props) => {
                 border={"none"}
                 variant="outline"
                 background={buttonBg}
-                onClick={() => submitHandler('cancelled')}
+                onClick={disapproveHandler}
               >
                 Submit
               </Button>
