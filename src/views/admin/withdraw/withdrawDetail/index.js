@@ -32,7 +32,7 @@ const WithdrawDetail = ({ match }, props) => {
   const { id } = match.params;
   const disaptch = useDispatch()
   const toast = useToast();
-  const {withdraws} = useSelector(s => s.Admin)
+  const {withdraws, withdrawDetail} = useSelector(s => s.Admin)
   const dispatch = useDispatch();
 
   const [approveObj, setApproveObj] = useState({
@@ -72,6 +72,7 @@ const WithdrawDetail = ({ match }, props) => {
           });
       }else{
         disaptch(approveWithdraw(approveObj, toast))
+        setShowReplyDialog('')
       }
       
     }
@@ -91,6 +92,7 @@ const WithdrawDetail = ({ match }, props) => {
           });
       }else{
         disaptch(disapproveWithdraw(disapproveObj, toast))
+        setShowReplyDialog('')
       }
       
     }
@@ -161,9 +163,9 @@ const WithdrawDetail = ({ match }, props) => {
               gap={6}
               alignItems={"center"}
             >
-              {ifFundApproved == "approved" ? (
+              {withdrawDetail?.status == "approved" ? (
                 <Text>Approved</Text>
-              ) : ifFundApproved == "cancelled" ? (
+              ) : withdrawDetail?.status == "cancelled" ? (
                 <Text>Canceled</Text>
               ) : (
                 <>

@@ -265,6 +265,7 @@ export const getUserAllWithdraws = (id) => async (dispatch) => {
 		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_REQUEST})
 		const query = `?id=${id}`
 		const res = await getUserAllWithdrawsService(query)
+		console.log('action check', res)
 		if(res.data.success){
 			dispatch({type: constants.GET_USER_ALL_WITHDRAWS_SUCCESS, payload: res.data.withdraw})
 		}

@@ -111,22 +111,25 @@ export const Admin = (state = iniitialState, action) => {
       };
 
     case adminConstants.GET_USER_ALL_WITHDRAWS_SUCCESS:
+
       return {
         ...state,
         loading: false,
-        withdrawDetail: payload
+        withdrawDetail: payload,
       };
 
     case adminConstants.WITHDRAW_APPROVED_SUCCESS:
       return {
         ...state,
         loading: false,
+        withdrawDetail: {...state.withdrawDetail, status: 'approved' }
       };
 
     case adminConstants.WITHDRAW_DISAPPROVED_SUCCESS:
       return {
         ...state,
         loading: false,
+        withdrawDetail: {...state.withdrawDetail, status: 'cancelled' }
       };
 
     case adminConstants.GET_USERS_TICKETS_SUCCESS:

@@ -37,11 +37,9 @@ const DetailFund = ({ match }, props) => {
     id: id,
     status: 'pending'
   });
-  const [ifFundApproved, setIfFundApproved] = useState('');
   const dispatch = useDispatch();
-  console.log('fund Obj::::::', ifFundApproved)
-  const {loading ,fundApproved, funds} = useSelector(s => s.Admin)
-  console.log("🚀 ~ file: index.jsx ~ line 43 ~ DetailFund ~ fundApproved", fundApproved)
+  const {loading , funds, fundDetail} = useSelector(s => s.Admin)
+  console.log("🚀 ~ file: index.jsx ~ line 43 ~ DetailFund ~ fundApproved", fundDetail)
   
 
   
@@ -80,15 +78,6 @@ const DetailFund = ({ match }, props) => {
     }
   },[id])
 
-  useEffect(()=>{
-    if(funds){
-      let userObj = funds?.funds?.filter(u => u._id.includes(id))
-      console.log("🚀 ~ file: index.jsx ~ line 79 ~ useEffect ~ status", userObj)
-      if(userObj){
-        setIfFundApproved(userObj?.map(obj => obj.status))
-      }
-    }
-  },[funds])
   
   console.log("🚀 ~ file: index.jsx ~ line 4 ~ DetailFund ~ match", match);
   return (
@@ -122,7 +111,7 @@ const DetailFund = ({ match }, props) => {
             </Box>
 
             <Box display={"flex"} flexDirection={"row"} gap={6} alignItems={'center'}>
-              {ifFundApproved == 'approved' ? <Text>Approved</Text> : ifFundApproved == 'cancelled' ? <Text>Canceled</Text> : 
+              {fundDetail?.status == 'approved' ? <Text>Approved</Text> : fundDetail?.status == 'cancelled' ? <Text>Canceled</Text> : 
               <>
               <VStack>
                 <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
