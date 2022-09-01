@@ -14,6 +14,7 @@ import { faCheck, faCross, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { useDispatch, useSelector } from "react-redux";
 import { approveFund } from "actions/admin/admin";
 import { disapproveFund } from "actions/admin/admin";
+import { getUserAllFunds } from "actions/admin/admin";
 
 const DetailFund = ({ match }, props) => {
 
@@ -72,6 +73,12 @@ const DetailFund = ({ match }, props) => {
     
     
   };
+
+  useEffect(()=>{
+    if(id){
+      dispatch(getUserAllFunds(id, toast))
+    }
+  },[id])
 
   useEffect(()=>{
     if(funds){

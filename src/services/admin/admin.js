@@ -4,6 +4,7 @@ import axios from 'axios'
 export const getAllUsersAccountsService = (query) =>  axios.get(`/api/v1/user/all${query}&limit=5`)
 export const getAllUsersFundsService = (query) =>  axios.get(`/api/v1/admin/all-funds${query}&limit=5`)
 export const getUserAllDetailsService = (query) =>  axios.get(`/api/v1/admin/user/detail${query}`)
+export const getFundAllDetailsService = (query) =>  axios.get(`/api/v1/admin/fund${query}`)
 export const blockUserService = (data) =>  axios.post(`/api/v1/admin/block-user`,data);
 export const unBlockUserService = (data) =>  axios.post(`/api/v1/admin/unblock-user`,data);
 

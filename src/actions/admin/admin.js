@@ -16,6 +16,7 @@ import { getUserAllTicketsService } from "services/admin/admin";
 import { approveDisapproveWithdrawService } from "services/admin/admin";
 import { replyTicketService } from "services/admin/admin";
 import {updateNetworkerService} from "services/admin/admin";
+import { getFundAllDetailsService } from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -48,6 +49,21 @@ export const getAllUsersFunds = (query) => async (dispatch) => {
 	} catch (err) {
 		
 		dispatch({type: constants.GET_USERS_FUNDS_FAILED})
+	}
+};
+
+
+export const getUserAllFunds = (id) => async (dispatch) => {
+	try {
+		dispatch({type: constants.GET_USER_FUND_DETAIL_REQUEST})
+		const query = `?id=${id}`
+		const res = await getFundAllDetailsService(query)
+		if(res.data.success){
+			dispatch({type: constants.GET_USER_FUND_DETAIL_SUCCESS, payload: res.data.fund})
+		}
+
+	} catch (err) {
+		dispatch({type: constants.GET_USER_FUND_DETAIL_FAILED})
 	}
 };
 
@@ -244,12 +260,15 @@ export const getAllUsersWithdraws = (query) => async (dispatch) => {
 	}
 };
 
-export const getUserAllWithdraws = (query) => async (dispatch) => {
+export const getUserAllWithdraws = (id) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_REQUEST})
+		const query = `?id=${id}`
 		const res = await getUserAllWithdrawsService(query)
+		if(res.data.success){
+			dispatch({type: constants.GET_USER_ALL_WITHDRAWS_SUCCESS, payload: res.data.withdraw})
+		}
 
-		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_SUCCESS})
 	} catch (err) {
 		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_FAILED})
 	}

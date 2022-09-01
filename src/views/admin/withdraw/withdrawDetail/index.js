@@ -11,6 +11,7 @@ import {
 } from "@chakra-ui/react";
 import { faCheck, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { getUserAllWithdraws } from "actions/admin/admin";
 import { disapproveWithdraw } from "actions/admin/admin";
 import { approveWithdraw } from "actions/admin/admin";
 import Card from "components/card/Card";
@@ -32,6 +33,7 @@ const WithdrawDetail = ({ match }, props) => {
   const disaptch = useDispatch()
   const toast = useToast();
   const {withdraws} = useSelector(s => s.Admin)
+  const dispatch = useDispatch();
 
   const [approveObj, setApproveObj] = useState({
     sn: null,
@@ -93,6 +95,11 @@ const WithdrawDetail = ({ match }, props) => {
       
     }
   }
+  useEffect(() => {
+    if (id) {
+      dispatch(getUserAllWithdraws(id));
+    }
+  }, [id]);
 
 
   useEffect(()=>{
