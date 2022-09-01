@@ -31,21 +31,23 @@ function PaginatedItems({ itemsPerPage, handlePageClickForApi , itemsCount }) {
   };
 
   return (
-    <>
-      {/* <Items currentItems={currentItems} /> */}
-      <ReactPaginate
-        breakLabel="..."
-        nextLabel=">"
-        onPageChange={handlePageClick}
-        pageRangeDisplayed={5}
-        pageCount={pageCount}
-        previousLabel="<"
-        renderOnZeroPageCount={null}
-		disabledClassName={'disabled-next-previous'}
-		activeLinkClassName={'active-page'}
-		pageClassName={'inactive-li'}
-      />
-    </>
+	<div style={{display : 'flex' , flexDirection : 'row' , justifyContent : 'center' , marginTop : '20px'}}>
+	{/* <Items currentItems={currentItems} /> */}
+	<ReactPaginate
+	  breakLabel="..."
+	  nextLabel=">"
+	  onPageChange={handlePageClick}
+	  pageRangeDisplayed={5}
+	  pageCount={pageCount}
+	  previousLabel="<"
+	  renderOnZeroPageCount={null}
+	  disabledClassName={'disabled-next-previous'}
+	  activeLinkClassName={'active-page'}
+	  pageClassName={'inactive-li'}
+	  previousLinkClassName='prev-arrow'
+	  nextLinkClassName='next-arrow'
+	/>
+  </div>
   );
 }
 

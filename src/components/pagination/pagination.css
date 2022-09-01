@@ -25,3 +25,19 @@ ul{
 	flex-direction: row;
 }
 
+.prev-arrow{
+	justify-content: center;
+    display: flex;
+    flex-direction: column;
+	height: 100%;
+	padding: 0px 5px;
+}
+
+.next-arrow{
+	justify-content: center;
+    display: flex;
+    flex-direction: column;
+	height: 100%;
+	padding: 0px 5px;
+}
+

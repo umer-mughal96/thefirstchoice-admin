@@ -42,7 +42,7 @@ const Funds = () => {
     setIsLoading(true)
     dispatch(
       getAllUsersFunds(
-        location.search ? location.search : `?limit=${limit}&skip=0`
+        location.search ? location.search : `?&skip=0`
       )
     );
     setIsLoading(false)

@@ -33,10 +33,10 @@ export const App = () => {
 
 		if(isLoggedIn){
 			dispatch(getMe())
-			// dispatch(status())
-			// setInterval(() =>{
-			// 	dispatch(status())
-			// },60000)
+			dispatch(status())
+			setInterval(() =>{
+				dispatch(status())
+			},60000)
 		}
 	}, [isLoggedIn])
 	return (
