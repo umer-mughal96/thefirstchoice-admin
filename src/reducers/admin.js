@@ -7,7 +7,9 @@ const iniitialState = {
   error: null,
   userDetail: null,
   withdraws: null,
-  tickets: null
+  withdrawDetail: null,
+  tickets: null,
+  ticketDetail: null
 };
 
 export const Admin = (state = iniitialState, action) => {
@@ -121,6 +123,7 @@ export const Admin = (state = iniitialState, action) => {
       return {
         ...state,
         loading: false,
+        ticketDetail: payload
       };
 
 	case adminConstants.REPLY_TICKET_SUCCESS:

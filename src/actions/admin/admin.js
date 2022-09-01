@@ -261,7 +261,6 @@ export const getAllUsersTickets = (query) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_USERS_TICKETS_REQUEST})
 		const res = await getAllUsersTicketsService(query)
-		console.log("🚀 ~ file: admin.js ~ line 264 ~ getAllUsersTickets ~ res", res)
 		if(res.data.success){
 			dispatch({type: constants.GET_USERS_TICKETS_SUCCESS, payload: res.data})
 		}
@@ -272,12 +271,16 @@ export const getAllUsersTickets = (query) => async (dispatch) => {
 	}
 };
 
-export const getUserAllTickets = (query) => async (dispatch) => {
+export const getUserAllTickets = (id) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_USER_ALL_TICKETS_REQUEST})
+		const query = `?id=${id}`
 		const res = await getUserAllTicketsService(query)
+		console.log("🚀 ~ file: admin.js ~ line 279 ~ getUserAllTickets ~ res", res)
+		if(res.data.success){
+			dispatch({type: constants.GET_USER_ALL_TICKETS_SUCCESS, payload: res.data.ticket})
+		}
 		
-		dispatch({type: constants.GET_USER_ALL_TICKETS_SUCCESS})
 	} catch (err) {
 		dispatch({type: constants.GET_USER_ALL_TICKETS_FAILED})
 		
@@ -288,6 +291,7 @@ export const ticketReply = (data) => async (dispatch) =>{
 	try {
 		dispatch({type: constants.REPLY_TICKET_REQUEST})
 		const res = await replyTicketService(data)
+		console.log("🚀 ~ file: admin.js ~ line 294 ~ ticketReply ~ res", res)
 		
 		dispatch({type: constants.REPLY_TICKET_SUCCESS})
 	} catch (err) {

@@ -52,15 +52,15 @@ export default function Dashboard(props) {
 			}
 		}
 		if(location.pathname.includes('user/')){
-			return 'User Details'
+			return 'User Detail'
 		}
 		if(location.pathname.includes('fund/')){
-			return 'Fund Details'
+			return 'Fund Detail'
 		}
 		if(location.pathname.includes('withdraw/')){
-			return 'Withdraw Details'
-		}if(location.pathname.includes('user-support/')){
-			return 'Ticket Details'
+			return 'Withdraw Detail'
+		}if(location.pathname.includes('ticket/')){
+			return 'Ticket Detail'
 		}
 
 		return activeRoute;

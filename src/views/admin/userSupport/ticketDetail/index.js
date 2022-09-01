@@ -2,8 +2,11 @@ import { Box, Button, HStack, Stack, Text, Textarea, VStack } from '@chakra-ui/r
 import { useColorModeValue } from '@chakra-ui/system';
 import { faCheck, faReply } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { ticketReply } from 'actions/admin/admin';
+import { getUserAllTickets } from 'actions/admin/admin';
 import Card from 'components/card/Card';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux';
 
 const TicketDetail = ({match}, props) => {
   const textColorPrimary = useColorModeValue("secondaryGray.900", "white");
@@ -16,11 +19,14 @@ const TicketDetail = ({match}, props) => {
   const textColorSecondary = "gray.400";
   const { ...rest } = props;
   const { id } = match.params;
+  const dispacth = useDispatch()
+  const {ticketDetail} = useSelector(s => s.Admin);
 
   const [replyTicketObj, setReplyTicketObj] = useState({
-    ticketId: '',
-    msg: ''
+    ticketNumber: null,
+    text: null
   })
+  console.log("🚀 ~ file: index.js ~ line 28 ~ TicketDetail ~ replyTicketObj", replyTicketObj)
 
   const [showReplyDialog, setShowReplyDialog] = useState(false)
   const [ifReplied, setIfReplied] = useState('');
@@ -31,8 +37,25 @@ const TicketDetail = ({match}, props) => {
   }
 
   const submitHandler = () =>{
-
+    if(replyTicketObj.ticketNumber && replyTicketObj.text){
+      dispacth(ticketReply(replyTicketObj))
+    }
   }
+
+  useEffect(()=>{
+    if(ticketDetail){
+      setReplyTicketObj({
+        ...replyTicketObj, ticketNumber: ticketDetail?.ticketNumber 
+      })
+    }
+  },[ticketDetail])
+
+  useEffect(()=>{
+    if(id){
+      dispacth(getUserAllTickets(id))
+    }
+    
+  },[id])
   return (
     <Stack
       width={"100%"}
@@ -60,13 +83,13 @@ const TicketDetail = ({match}, props) => {
             boxShadow={bShadow}
             {...rest}
           >
-            <HStack spacing={4}>
+            <HStack spacing={6}>
             <Box display={"flex"} flexDirection={"column"} gap={4}>
               <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
-                Ticket ID
+                Ticket NO
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
-                {id}
+                {ticketDetail?.ticketNumber}
               </Text>
             </Box>
 
@@ -75,7 +98,16 @@ const TicketDetail = ({match}, props) => {
                 Question?
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
-                ""
+                {ticketDetail?.question}
+              </Text>
+            </Box>
+
+            <Box display={"flex"} flexDirection={"column"} gap={4}>
+              <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
+                Message
+              </Text>
+              <Text color={textColorPrimary} fontWeight="500" fontSize="md">
+                {ticketDetail?.message}
               </Text>
             </Box>
             </HStack>
@@ -111,9 +143,9 @@ const TicketDetail = ({match}, props) => {
             >
               <Text>Reply</Text>
               <Textarea
-                value={replyTicketObj.msg}
+                value={replyTicketObj.text}
                 onChange={(e)=> setReplyTicketObj({
-                  ...replyTicketObj, msg : e.target.value
+                  ...replyTicketObj, text : e.target.value
                 })}
                 placeholder="Reply to user ticket!..."
                 size="sm"
