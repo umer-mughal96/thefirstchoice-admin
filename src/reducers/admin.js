@@ -10,7 +10,9 @@ const iniitialState = {
   withdraws: null,
   withdrawDetail: null,
   tickets: null,
-  ticketDetail: null
+  ticketDetail: null,
+  ticketReply: null,
+  ticketReplies: null
 };
 
 export const Admin = (state = iniitialState, action) => {
@@ -149,8 +151,16 @@ export const Admin = (state = iniitialState, action) => {
 	case adminConstants.REPLY_TICKET_SUCCESS:
 		return {
 			...state,
-			loading: false
+			loading: false,
+      ticketReply: payload
 		}
+
+  case adminConstants.GET_TICKET_ALL_REPLIES_SUCCESS:
+    return {
+      ...state,
+      loading: false,
+      ticketReplies: payload
+    }
 
     case adminConstants.GET_USERS_FAILED:
     case adminConstants.GET_USERS_FUNDS_FAILED:

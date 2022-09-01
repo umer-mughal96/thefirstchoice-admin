@@ -19,9 +19,10 @@ export const getUserAllWithdrawsService = (query) =>  axios.get(`/api/v1/admin/w
 export const approveDisapproveWithdrawService = (data) =>  axios.patch(`/api/v1/admin/withdraw-status`,data);
 
 export const getAllUsersTicketsService = (query) =>  axios.get(`/api/v1/admin/all-tickets${query}&limit=5`)
-export const getUserAllTicketsService = (query) =>  axios.get(`/api/v1/admin/ticket${query}`)
+export const getUserTicketService = (query) =>  axios.get(`/api/v1/admin/ticket${query}`)
 
 export const replyTicketService = (data) =>  axios.post(`/api/v1/admin/ticket/reply`,data);
+export const getTicketAllRepliesService = (query) =>  axios.get(`/api/v1/admin/replies${query}`)
 export const updateNetworkerService = (data) =>  axios.patch(`/api/v1/admin/update-networker`,data);
 
 

@@ -2,8 +2,9 @@ import { Box, Button, HStack, Stack, Text, Textarea, useToast, VStack } from '@c
 import { useColorModeValue } from '@chakra-ui/system';
 import { faCheck, faReply } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { getUserTicket } from 'actions/admin/admin';
+import { getTicketAllReplies } from 'actions/admin/admin';
 import { ticketReply } from 'actions/admin/admin';
-import { getUserAllTickets } from 'actions/admin/admin';
 import Card from 'components/card/Card';
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
@@ -21,7 +22,7 @@ const TicketDetail = ({match}, props) => {
   const { ...rest } = props;
   const { id } = match.params;
   const dispacth = useDispatch()
-  const {ticketDetail} = useSelector(s => s.Admin);
+  const {ticketDetail, ticketReplies} = useSelector(s => s.Admin);
   const toast = useToast();
 
   const [replyTicketObj, setReplyTicketObj] = useState({
@@ -35,7 +36,7 @@ const TicketDetail = ({match}, props) => {
   
 
   const replyHandler = () =>{
-    setShowReplyDialog(true)
+    setShowReplyDialog(!showReplyDialog)
   }
 
   const submitHandler = () =>{
@@ -59,6 +60,7 @@ const TicketDetail = ({match}, props) => {
     
   }
 
+
   useEffect(()=>{
     if(ticketDetail){
       setReplyTicketObj({
@@ -67,11 +69,12 @@ const TicketDetail = ({match}, props) => {
     }
   },[ticketDetail])
 
+
   useEffect(()=>{
     if(id){
-      dispacth(getUserAllTickets(id))
+      dispacth(getUserTicket(id))
+      dispacth(getTicketAllReplies(ticketDetail?.ticketNumber))
     }
-    
   },[id])
   return (
     <Stack
@@ -91,7 +94,7 @@ const TicketDetail = ({match}, props) => {
         >
           Ticket Detail
         </Text>
-        <VStack spacing={4}>
+      
           <Card
             bg={bg}
             display={"flex"}
@@ -147,8 +150,38 @@ const TicketDetail = ({match}, props) => {
 
             </Box>
           </Card>
+        
+      </Card>
 
-          {showReplyDialog && (
+      {showReplyDialog && (
+<Card gap={2}>
+
+          <VStack>
+
+              <Card
+              bg={bg}
+              display={"flex"}
+              flexDirection={"column"}
+              justifyContent={"flex-start"}
+              boxShadow={bShadow}
+              gap={4}
+              {...rest}
+              
+            >
+              {ticketReplies?.length > 0 && 
+            ticketReplies?.map((reply, index)=>(
+              <Box key={index} display={"flex"} flexDirection={"column"} alignItems={reply?.userId?.username == 'admin' ? 'flex-start' : 'flex-end'} gap={2}>
+              <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
+                {reply?.userId?.username}
+              </Text>
+              <Text color={textColorPrimary} fontWeight="500" fontSize="md">
+                {reply?.text}
+              </Text>
+            </Box>
+            ))
+          }
+          </Card>
+
             <Card
               bg={bg}
               display={"flex"}
@@ -179,11 +212,9 @@ const TicketDetail = ({match}, props) => {
                 Submit
               </Button>
             </Card>
+            </VStack>
+          </Card>
           )}
-
-          
-        </VStack>
-      </Card>
     </Stack>
   )
 }
