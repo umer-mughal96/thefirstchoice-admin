@@ -19,7 +19,7 @@ export default function Information(props) {
           {title}
         </Text>
         <Text color={textColorPrimary} fontWeight='500' fontSize='md'>
-          {loading ? <Skeleton height='20px' /> :value}
+          {value}
         </Text>
       </Box>
     </Card>

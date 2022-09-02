@@ -102,21 +102,21 @@ const [loading2 , setFundLoading2] = useState(false)
             boxShadow={bShadow}
             {...rest}
           >
-            <Box display={"flex"} flexDirection={"row"} gap={4}>
+            <Box display={"flex"} flexDirection={"row"} gap={2}>
               <Text fontWeight="500" color={textColorSecondary}  fontSize="sm">
-                Username
+                Username:
               </Text>
               <Text color={textColorPrimary} fontWeight="500"  fontSize="md">
                 {fundDetail?.userId.username}
               </Text>
 			  <Text fontWeight="500" color={textColorSecondary} ml="140px" fontSize="sm">
-                Amount
+                Amount:
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
 			  {fundDetail?.amount}
               </Text>
 			  <Text fontWeight="500" color={textColorSecondary} ml="140px" fontSize="sm">
-                Status
+                Status:
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
 			  {fundDetail?.status}
