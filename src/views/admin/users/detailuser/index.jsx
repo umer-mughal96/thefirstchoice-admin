@@ -32,7 +32,6 @@ const DetailUser = ({ match }) => {
   const brandStars = useColorModeValue("brand.500", "brand.400");
   const { loading, userDetail } = useSelector((s) => s.Admin);
   const { username } = match.params;
-  console.log("first", match.params);
   const textColor = useColorModeValue("secondaryGray.900", "white");
   const dispatch = useDispatch();
   const [addFundObj, setAddFundObj] = useState({
@@ -41,9 +40,6 @@ const DetailUser = ({ match }) => {
   });
   const toast = useToast();
   const [copyIcon, setCopyIcon] = useState(faCopy);
-  const [walletaddress, setWalletAddress] = useState(
-    "TVw8dWuauoUUzu7PDL7F6Mv1j64SGBJfSn"
-  );
 
   const changeHandler = (e) => {
     setAddFundObj({
@@ -53,7 +49,6 @@ const DetailUser = ({ match }) => {
     });
   };
   const addFundHandler = () => {
-    console.log(addFundObj);
     if (addFundObj.fundAmount == 0) {
       toast({
         title: "Amount Required",
@@ -66,11 +61,9 @@ const DetailUser = ({ match }) => {
     }
 
     if (addFundObj.userId && addFundObj.fundAmount) {
-      console.log("check handler");
       dispatch(addManualFund(addFundObj, toast));
       setAddFundObj({
         ...addFundObj,
-        fundAmount: "",
       });
     }
   };
@@ -222,7 +215,7 @@ const DetailUser = ({ match }) => {
                       ms={{ base: "0px", md: "0px" }}
                       type="number"
                       name="walletaddress"
-                      placeholder={walletaddress}
+                      placeholder={userDetail?.user?.wallet}
                       mb="24px"
                       fontWeight="500"
                       size="lg"
@@ -247,7 +240,7 @@ const DetailUser = ({ match }) => {
                   </FormLabel>
 
                   <CopyToClipboard
-                    text={walletaddress}
+                    text={userDetail?.user?.wallet}
                     style={{
                       display: "flex",
                       flexDirection: "row",
@@ -293,14 +286,10 @@ const DetailUser = ({ match }) => {
                     colorScheme="brandScheme"
                     size="md"
                     onChange={(val) => {
-                      console.log(
-                        "🚀 ~ file: index.jsx ~ line 85 ~ DetailUser ~ val",
-                        val.target.checked
-                      );
-                      if (val.target.checked) {
-                        dispatch(unBlockUser(userDetail?.user._id));
+                      if (!val.target.checked) {
+                        dispatch(unBlockUser(userDetail?.user._id , false));
                       } else {
-                        dispatch(blockUser(userDetail?.user._id));
+                        dispatch(blockUser(userDetail?.user._id, true));
                       }
                     }}
                   />

@@ -101,9 +101,10 @@ export default function FundsTable(props) {
 							<Tr {...row.getRowProps()} key={index}>
 								{row.cells.map((cell, index) => {
 									let data = "";
-									if (cell.column.Header === "USER ID") {
+									if (cell.column.Header === "USERNAME") {
+										console.log(cell)
 										data = (
-											<Text color={textColor} fontSize='sm' fontWeight='700' onClick={() => history.push(`/admin/fund/${cell.value}`)} >
+											<Text color={textColor} fontSize='sm' fontWeight='700' onClick={() => history.push(`/admin/fund/${cell.row.original._id}`)} >
 												{cell.value}
 											</Text>
 										);
@@ -126,13 +127,27 @@ export default function FundsTable(props) {
 												</Text>
 											</Flex>
 										);
-									} else if (cell.column.Header === "DATE") {
+									} 
+									if (cell.column.Header === "AMOUNT") {
+										data = (
+											<Text color={textColor} fontSize='sm' fontWeight='700' >
+												{cell.value}
+											</Text>
+										);
+									}
+									if (cell.column.Header === "REASON") {
+										data = (
+											<Text color={textColor} fontSize='sm' fontWeight='700' >
+												{!cell.value ? '---' : cell.value }
+											</Text>
+										);
+									}else if (cell.column.Header === "DATE") {
 										data = (
 											<Text color={textColor} fontSize='sm' fontWeight='700'>
 												<Moment time={cell.value}/>
 											</Text>
 										);
-									} else if (cell.column.Header === "TRANSACTION") {
+									} else if (cell.column.Header === "TRANSACTION ID") {
 										data = (
 											<Text color={textColor} fontSize='sm' fontWeight='700'>
 												{cell.value}

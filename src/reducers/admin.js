@@ -35,6 +35,11 @@ export const Admin = (state = iniitialState, action) => {
         ...state,
         loading: true,
       };
+	  case adminConstants.BYPASS_EMAIL_SUCCESS:
+		return {
+		  ...state,
+		  userDetail : {...state.userDetail , user : {...state.userDetail.user , activated : payload}}
+		};
     case adminConstants.BLOCK_USER_SUCCESS:
       return {
         ...state,
@@ -43,6 +48,17 @@ export const Admin = (state = iniitialState, action) => {
           user: { ...state.userDetail.user, blocked: true },
         },
       };
+	  case adminConstants.FUND_APPROVED_SUCCESS:
+		return {
+			...state,
+			fundDetail : {...state.fundDetail , status : payload.status}
+		}
+		case adminConstants.FUND_DISAPPROVED_SUCCESS:
+			return {
+				...state,
+				fundDetail : {...state.fundDetail , status : payload.status}
+			}
+		
 	  case adminConstants.UPDATE_NETWORK_STATUS:
 		return {
 		  ...state,

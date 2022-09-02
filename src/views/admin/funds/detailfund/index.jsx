@@ -28,7 +28,6 @@ const DetailFund = ({ match }, props) => {
   const textColorSecondary = "gray.400";
   const { ...rest } = props;
   const { id } = match.params;
-  console.log('fund detail page', id)
 
   const toast = useToast();
   const [disapproveReason, setDisapproveReason] = useState();
@@ -37,23 +36,24 @@ const DetailFund = ({ match }, props) => {
     id: id,
     status: 'pending'
   });
+
   const dispatch = useDispatch();
   const {loading , funds, fundDetail} = useSelector(s => s.Admin)
-  console.log("🚀 ~ file: index.jsx ~ line 43 ~ DetailFund ~ fundApproved", fundDetail)
-  
+const [loading1 , setFundLoading1] = useState(false)
+const [loading2 , setFundLoading2] = useState(false)
+
 
   
-  const approveHandler = () => {
-    setApproveDisapproveFundObj({ 
-      ...approveDisapproveFundObj, status : 'approved'
-    })
-    
-    if(approveDisapproveFundObj.status == 'approved'){
-    dispatch(approveFund(approveDisapproveFundObj, toast));
+  const approveHandler = (value,obj) => {
+
+	setFundLoading1(true)
+    if(value == 'approved'){
+    dispatch(approveFund(obj, toast));
   }
+
   };
 
-  const disapproveHandler = () => {
+  const disapproveHandler = (value) => {
     setDisapproveState(!disapproveState);
     setApproveDisapproveFundObj({...approveDisapproveFundObj, status: 'cancelled'})
   };
@@ -61,7 +61,7 @@ const DetailFund = ({ match }, props) => {
   
   
   
-  const submitHandler = () => {
+  const submitHandler = (value) => {
     
     approveDisapproveFundObj['reason'] = disapproveReason;
     if(id && approveDisapproveFundObj.reason && approveDisapproveFundObj.status === 'cancelled'){
@@ -76,6 +76,7 @@ const DetailFund = ({ match }, props) => {
     if(id){
       dispatch(getUserAllFunds(id, toast))
     }
+
   },[id])
 
   
@@ -101,13 +102,26 @@ const DetailFund = ({ match }, props) => {
             boxShadow={bShadow}
             {...rest}
           >
-            <Box display={"flex"} flexDirection={"column"} gap={4}>
-              <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
-                User Fund
+            <Box display={"flex"} flexDirection={"row"} gap={4}>
+              <Text fontWeight="500" color={textColorSecondary}  fontSize="sm">
+                Username
+              </Text>
+              <Text color={textColorPrimary} fontWeight="500"  fontSize="md">
+                {fundDetail?.userId.username}
+              </Text>
+			  <Text fontWeight="500" color={textColorSecondary} ml="140px" fontSize="sm">
+                Amount
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
-                {id}
+			  {fundDetail?.amount}
               </Text>
+			  <Text fontWeight="500" color={textColorSecondary} ml="140px" fontSize="sm">
+                Status
+              </Text>
+              <Text color={textColorPrimary} fontWeight="500" fontSize="md">
+			  {fundDetail?.status}
+              </Text>
+			  
             </Box>
 
             <Box display={"flex"} flexDirection={"row"} gap={6} alignItems={'center'}>
@@ -119,10 +133,10 @@ const DetailFund = ({ match }, props) => {
                 </Text>
 
                 <Button
-                isLoading={loading}
+                  isLoading={loading1}
                   colorScheme="green"
                   variant="outline"
-                  onClick={approveHandler}
+                  onClick={() => approveHandler('approved' ,{id,status :'approved'})}
                 >
                   <FontAwesomeIcon icon={faCheck} />
                 </Button>
@@ -135,7 +149,7 @@ const DetailFund = ({ match }, props) => {
                 isLoading={loading}
                   colorScheme="red"
                   variant="outline"
-                  onClick={disapproveHandler}
+                  onClick={() => disapproveHandler('cancelled')}
                 >
                   <FontAwesomeIcon icon={faXmark} />
                 </Button>

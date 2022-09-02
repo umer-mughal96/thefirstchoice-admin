@@ -27,6 +27,7 @@ import Menu from "components/menu/MainMenu";
 import {MdCheckCircle, MdCancel, MdOutlineError} from "react-icons/md";
 import {useHistory} from "react-router-dom";
 import { SearchBar } from "components/navbar/searchBar/SearchBar";
+import {memberships} from "constants/membership";
 export default function UsersTable(props) {
 	const {columnsData, tableData} = props;
 	const history = useHistory();
@@ -70,7 +71,6 @@ export default function UsersTable(props) {
 					lineHeight='100%'>
 					All Users
 				</Text>
-				<Menu removeQuery={props.removeQuery} addQuery={props.addQuery}/>
 			</Flex>
 			<Table {...getTableProps()} variant='simple' color='gray.500' mb='24px'>
 				<Thead>
@@ -140,13 +140,13 @@ export default function UsersTable(props) {
 													h='24px'
 													me='5px'
 													color={
-														cell.value
+														!cell.value
 															? "red.500"
 															:  
 															"green.500"
 													}
 													as={
-														cell.value
+														!cell.value
 															? MdCancel
 															:
 															MdCheckCircle
@@ -168,7 +168,7 @@ export default function UsersTable(props) {
 									} else if (cell.column.Header === "MEMBERSHIP") {
 										data = (
 											<Text color={textColor} fontSize='sm' fontWeight='700'>
-												{cell.value}
+												{cell.value == 0 ? 'NA' : memberships.find((mem) => mem.membershipId == cell.value).title  }
 											</Text>
 										);
 									}

@@ -59,7 +59,6 @@ const WithdrawDetail = ({ match }, props) => {
   };
 
   const approveHandler = () =>{
-    console.log(approveObj)
     if(approveObj.sn && approveObj.status){
       if(approveObj.trxId == null){
         toast({
@@ -148,12 +147,24 @@ const WithdrawDetail = ({ match }, props) => {
             boxShadow={bShadow}
             {...rest}
           >
-            <Box display={"flex"} flexDirection={"column"} gap={4}>
-              <Text fontWeight="500" color={textColorSecondary} fontSize="sm">
-                Withdrawl ID
+            <Box display={"flex"} flexDirection={"row"} gap={4}>
+			<Text fontWeight="500" color={textColorSecondary}  fontSize="sm">
+                Username
+              </Text>
+              <Text color={textColorPrimary} fontWeight="500"  fontSize="md">
+                {withdrawDetail?.userId.username}
+              </Text>
+			  <Text fontWeight="500" color={textColorSecondary} ml="140px" fontSize="sm">
+                Amount
               </Text>
               <Text color={textColorPrimary} fontWeight="500" fontSize="md">
-                {id}
+			  {withdrawDetail?.amount}
+              </Text>
+			  <Text fontWeight="500" color={textColorSecondary} ml="140px" fontSize="sm">
+                Status
+              </Text>
+              <Text color={textColorPrimary} fontWeight="500" fontSize="md">
+			  {withdrawDetail?.status}
               </Text>
             </Box>
 

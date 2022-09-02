@@ -104,9 +104,17 @@ export const usersColumnData = [
 
 export const fundsColumnData = [
 	{
-	  Header: "USER ID",
-	  accessor: "_id",
+	  Header: "USERNAME",
+	  accessor: "userId.username",
 	},
+	{
+		Header: "AMOUNT",
+		accessor: "amount",
+	  },
+	  {
+		Header: "REASON",
+		accessor: "reason",
+	  },
 	{
 	  Header: "FUND STATUS",
 	  accessor: "status",
@@ -116,7 +124,7 @@ export const fundsColumnData = [
 	  accessor: "createdAt",
 	},
 	{
-	  Header: "TRANSACTION",
+	  Header: "TRANSACTION ID",
 	  accessor: "transactionId",
 	},
   ];

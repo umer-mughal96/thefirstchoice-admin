@@ -2,6 +2,7 @@
 import { SimpleGrid, Text, useColorModeValue } from "@chakra-ui/react";
 // Custom components
 import Card from "components/card/Card.js";
+import {memberships} from "constants/membership";
 import React from "react";
 import { useSelector } from "react-redux";
 import Information from "views/admin/profile/components/Information";
@@ -68,7 +69,7 @@ export default function GeneralInformation(props) {
           title="Package Title:"
           value={
             userDetail?.membership?.packageAmount
-              ? userDetail?.membership?.packageAmount
+              ? memberships.find((mem) => userDetail?.membership?.packageAmount == mem.packageAmount).title 
               : "NA"
           }
         />
@@ -81,7 +82,7 @@ export default function GeneralInformation(props) {
         <Information
           boxShadow={cardShadow}
           title="Account Limit:"
-          value={userDetail?.user ? userDetail?.user?.accLimit : "NA"}
+          value={userDetail?.user?.accLimit ? userDetail?.user?.accLimit : "NA"}
         />
         <Information
           boxShadow={cardShadow}
