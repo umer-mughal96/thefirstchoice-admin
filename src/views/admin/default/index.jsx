@@ -2,44 +2,44 @@
 import {
   Avatar,
   Box,
+  Button,
   Flex,
+  FormControl,
   FormLabel,
   Icon,
   Select,
   SimpleGrid,
+  Stack,
+  Text,
+  Textarea,
   useColorModeValue,
 } from "@chakra-ui/react";
 // Assets
 import Usa from "assets/img/dashboards/usa.png";
 // Custom components
-import MiniCalendar from "components/calendar/MiniCalendar";
 import MiniStatistics from "components/card/MiniStatistics";
 import IconBox from "components/icons/IconBox";
 import React from "react";
+import { useState } from "react";
 import {
   MdAddTask,
   MdAttachMoney,
   MdBarChart,
   MdFileCopy,
 } from "react-icons/md";
-import CheckTable from "views/admin/default/components/CheckTable";
-import ComplexTable from "views/admin/default/components/ComplexTable";
-import DailyTraffic from "views/admin/default/components/DailyTraffic";
-import PieCard from "views/admin/default/components/PieCard";
-import Tasks from "views/admin/default/components/Tasks";
-import TotalSpent from "views/admin/default/components/TotalSpent";
-import WeeklyRevenue from "views/admin/default/components/WeeklyRevenue";
-import {
-  columnsDataCheck,
-  columnsDataComplex,
-} from "views/admin/default/variables/columnsData";
-import tableDataCheck from "views/admin/default/variables/tableDataCheck.json";
-import tableDataComplex from "views/admin/default/variables/tableDataComplex.json";
 
 export default function UserReports() {
   // Chakra Color Mode
   const brandColor = useColorModeValue("brand.500", "white");
   const boxBg = useColorModeValue("secondaryGray.300", "whiteAlpha.100");
+  const bgColor = useColorModeValue("white", "navy.700");
+  const brandStars = useColorModeValue("brand.500", "brand.400");
+  const textColor = useColorModeValue("secondaryGray.900", "white");
+
+  const [notificationMsg, setNotificationMsg] = useState()
+  const addNotificationHandler = () =>{
+
+  }
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
       <SimpleGrid
@@ -124,6 +124,60 @@ export default function UserReports() {
         />
       </SimpleGrid>
 
+      <Stack
+              direction="column"
+              w={{ base: "100%", md: "50%" }}
+              background={bgColor}
+              borderRadius="20px"
+              p={"20px"}
+              alignItems={"flex-start"}
+            >
+              <Stack>
+                <Text
+                  color={textColor}
+                  fontSize="22px"
+                  fontWeight="700"
+                  lineHeight="100%"
+                >
+                  Add Notification
+                </Text>
+              </Stack>
+              <FormControl flexDirection={"column"} pt={4}>
+                <FormLabel
+                  display="flex"
+                  ms="4px"
+                  fontSize="sm"
+                  fontWeight="500"
+                  color={textColor}
+                  mt="16px"
+                  name="amount"
+                >
+                  Add Notice<Text color={brandStars}>*</Text>
+                </FormLabel>
+
+                <Textarea 
+                isRequired={true}
+                value={notificationMsg}
+                onChange={(e)=> setNotificationMsg(e.target.value)}
+                placeholder="Enter message!..."
+                size="md"
+                borderRadius={"16px"}
+                mb="24px"
+                fontWeight="500"/>
+
+                <Button
+                  fontSize="sm"
+                  variant="brand"
+                  fontWeight="500"
+                  w="100%"
+                  h="50"
+                  mb="24px"
+                  onClick={addNotificationHandler}
+                >
+                  Submit
+                </Button>
+              </FormControl>
+            </Stack>
     </Box>
   );
 }

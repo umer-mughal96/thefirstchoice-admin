@@ -16,6 +16,7 @@ import {updateNetworkerService} from "services/admin/admin";
 import { getFundAllDetailsService } from "services/admin/admin";
 import { getTicketAllRepliesService } from "services/admin/admin";
 import { getUserTicketService } from "services/admin/admin";
+import { addNotificationService } from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -37,8 +38,6 @@ export const getAllUsersFunds = (query) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_USERS_FUNDS_REQUEST});
 		const res = await getAllUsersFundsService(query)
-		console.log("🚀 ~ file: admin.js ~ line 10 ~ getUser ~ res", res)
-
 
 		if (res.data.success == true) {
 			dispatch({type: constants.GET_USERS_FUNDS_SUCCESS, payload: res.data})
@@ -130,7 +129,6 @@ export const unBlockUser = (id) => async (dispatch) => {
 
 
 export const bypassEmail = (id, activated) => async (dispatch) => {
-	console.log(activated)
 	try {
 		const obj ={
 			userId: id,
@@ -151,7 +149,6 @@ export const addManualFund = (data, toast) => async(dispacth) =>{
 	try {
 		dispacth({type: constants.ADD_MANUAL_FUND_REQUEST})
 		const res = await addManualFundService(data);
-		console.log('Manual fund',res)
 		if(res.data.success == true){
 			dispacth({type: constants.ADD_MANUAL_FUND_SUCCESS})
 			toast({
@@ -194,7 +191,7 @@ export const approveFund = (data, toast) => async(dispacth) =>{
 		}
 
 	} catch (err) {
-		dispacth({type: constants.FUND_APPROVED_FAILED, payload: ''})
+		dispacth({type: constants.FUND_APPROVED_FAILED})
 		toast({
 			title: 'Request Failed',
 			description: err?.message,
@@ -203,7 +200,6 @@ export const approveFund = (data, toast) => async(dispacth) =>{
 			isClosable: true,
 			position: "top",
 		  });
-		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
 		
 	}
 }
@@ -227,7 +223,6 @@ export const disapproveFund = (data, toast) => async(dispacth) =>{
 
 	} catch (err) {
 		dispacth({type: constants.FUND_DISAPPROVED_FAILED})
-		console.log("🚀 ~ file: admin.js ~ line 142 ~ approveDisapproveFund ~ err", err)
 		toast({
 			title: 'Request Failed',
 			description: err?.message,
@@ -245,7 +240,6 @@ export const getAllUsersWithdraws = (query) => async (dispatch) => {
 	try {
 		dispatch({type: constants.GET_USERS_WITHDRAWS_REQUEST})
 		const res = await getAllUsersWithdrawsService(query)
-		console.log('all withdraws::::::>', res)
 		if(res.data.success){
 			dispatch({type: constants.GET_USERS_WITHDRAWS_SUCCESS, payload: res.data})
 		}
@@ -261,7 +255,6 @@ export const getUserAllWithdraws = (id) => async (dispatch) => {
 		dispatch({type: constants.GET_USER_ALL_WITHDRAWS_REQUEST})
 		const query = `?id=${id}`
 		const res = await getUserAllWithdrawsService(query)
-		console.log('action check', res)
 		if(res.data.success){
 			dispatch({type: constants.GET_USER_ALL_WITHDRAWS_SUCCESS, payload: res.data.withdraw})
 		}
@@ -330,7 +323,6 @@ export const getUserTicket = (id) => async (dispatch) => {
 		dispatch({type: constants.GET_USER_ALL_TICKETS_REQUEST})
 		const query = `?id=${id}`
 		const res = await getUserTicketService(query)
-		console.log("🚀 ~ file: admin.js ~ line 279 ~ getUserAllTickets ~ res", res)
 		if(res.data.success){
 			dispatch({type: constants.GET_USER_ALL_TICKETS_SUCCESS, payload: res.data.ticket})
 		}
@@ -345,7 +337,6 @@ export const ticketReply = (data, toast) => async (dispatch) =>{
 	try {
 		dispatch({type: constants.REPLY_TICKET_REQUEST})
 		const res = await replyTicketService(data)
-		console.log("🚀 ~ file: admin.js ~ line 294 ~ ticketReply ~ res", res)
 		if(res.data.success){
 			toast({
 				title: 'Ticket Reply',
@@ -377,7 +368,6 @@ export const getTicketAllReplies = (ticketNumber) => async (dispatch) => {
 		dispatch({type: constants.GET_TICKET_ALL_REPLIES_REQUEST})
 		const query = `?ticketNumber=${ticketNumber}`
 		const res = await getTicketAllRepliesService(query)
-		console.log("🚀 ~ file: admin.js ~ line 279 ~ getUserAllTicketsReplies ~ res", res)
 		if(res.data.success){
 			dispatch({type: constants.GET_TICKET_ALL_REPLIES_SUCCESS, payload: res.data.replies})
 		}
@@ -387,3 +377,17 @@ export const getTicketAllReplies = (ticketNumber) => async (dispatch) => {
 		
 	}
 };
+
+
+export const addNotification = (msg) => async(dispatch) =>{
+	try {
+		dispatch({type: constants.ADD_NOTIFICATION_REQUEST})
+
+		const res = await addNotificationService(msg);
+
+		dispatch({type: constants.ADD_NOTIFICATION_SUCCESS})
+	} catch (err) {
+		dispatch({type: constants.ADD_NOTIFICATION_FAILED })
+		
+	}
+}

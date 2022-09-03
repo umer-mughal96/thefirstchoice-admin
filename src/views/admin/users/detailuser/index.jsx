@@ -30,9 +30,9 @@ import {addNetoworker} from "actions/admin/admin";
 const DetailUser = ({ match }) => {
   const bgColor = useColorModeValue("white", "navy.700");
   const brandStars = useColorModeValue("brand.500", "brand.400");
+  const textColor = useColorModeValue("secondaryGray.900", "white");
   const { loading, userDetail } = useSelector((s) => s.Admin);
   const { username } = match.params;
-  const textColor = useColorModeValue("secondaryGray.900", "white");
   const dispatch = useDispatch();
   const [addFundObj, setAddFundObj] = useState({
     userId: userDetail?.user?._id,

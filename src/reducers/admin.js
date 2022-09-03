@@ -31,6 +31,7 @@ export const Admin = (state = iniitialState, action) => {
     case adminConstants.WITHDRAW_APPROVED_REQUEST:
     case adminConstants.WITHDRAW_DISAPPROVED_REQUEST:
     case adminConstants.REPLY_TICKET_REQUEST:
+      case adminConstants.ADD_NOTIFICATION_REQUEST:
       return {
         ...state,
         loading: true,
@@ -177,6 +178,19 @@ export const Admin = (state = iniitialState, action) => {
       loading: false,
       ticketReplies: payload
     }
+
+  case adminConstants.ADD_NOTIFICATION_SUCCESS: 
+  return{
+    ...state,
+    loading: false
+  }
+
+  case adminConstants.ADD_NOTIFICATION_FAILED:
+    return{
+      ...state,
+      loading: false
+    }
+
 
     case adminConstants.GET_USERS_FAILED:
     case adminConstants.GET_USERS_FUNDS_FAILED:
