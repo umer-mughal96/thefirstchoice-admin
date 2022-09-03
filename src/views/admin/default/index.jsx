@@ -13,7 +13,9 @@ import {
   Text,
   Textarea,
   useColorModeValue,
+  useToast
 } from "@chakra-ui/react";
+import { addAnnouncment } from "actions/admin/admin";
 // Assets
 import Usa from "assets/img/dashboards/usa.png";
 // Custom components
@@ -27,6 +29,7 @@ import {
   MdBarChart,
   MdFileCopy,
 } from "react-icons/md";
+import { useDispatch } from "react-redux";
 
 export default function UserReports() {
   // Chakra Color Mode
@@ -36,9 +39,24 @@ export default function UserReports() {
   const brandStars = useColorModeValue("brand.500", "brand.400");
   const textColor = useColorModeValue("secondaryGray.900", "white");
 
-  const [notificationMsg, setNotificationMsg] = useState()
-  const addNotificationHandler = () =>{
-
+  const dispatch = useDispatch();
+  const toast = useToast();
+  const [announcmentMsg, setAnnouncmentMsg] = useState({
+    message: null
+  })
+  const addAnnouncmentHandler = () =>{
+    if(announcmentMsg.message == null){
+      toast({
+				title: 'Invalid Field',
+				description: 'Annoncment message is required!',
+				status: "error",
+				duration: 3000,
+				isClosable: true,
+				position: "top",
+			  });
+    }else{
+      dispatch(addAnnouncment(announcmentMsg, toast))
+    }
   }
   return (
     <Box pt={{ base: "130px", md: "80px", xl: "80px" }}>
@@ -139,7 +157,7 @@ export default function UserReports() {
                   fontWeight="700"
                   lineHeight="100%"
                 >
-                  Add Notification
+                  Add Announcment
                 </Text>
               </Stack>
               <FormControl flexDirection={"column"} pt={4}>
@@ -152,13 +170,13 @@ export default function UserReports() {
                   mt="16px"
                   name="amount"
                 >
-                  Add Notice<Text color={brandStars}>*</Text>
+                  Announcment<Text color={brandStars}>*</Text>
                 </FormLabel>
 
                 <Textarea 
                 isRequired={true}
-                value={notificationMsg}
-                onChange={(e)=> setNotificationMsg(e.target.value)}
+                value={announcmentMsg.message}
+                onChange={(e)=> setAnnouncmentMsg({ ...announcmentMsg, message: e.target.value})}
                 placeholder="Enter message!..."
                 size="md"
                 borderRadius={"16px"}
@@ -172,7 +190,7 @@ export default function UserReports() {
                   w="100%"
                   h="50"
                   mb="24px"
-                  onClick={addNotificationHandler}
+                  onClick={addAnnouncmentHandler}
                 >
                   Submit
                 </Button>

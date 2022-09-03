@@ -16,7 +16,7 @@ import {updateNetworkerService} from "services/admin/admin";
 import { getFundAllDetailsService } from "services/admin/admin";
 import { getTicketAllRepliesService } from "services/admin/admin";
 import { getUserTicketService } from "services/admin/admin";
-import { addNotificationService } from "services/admin/admin";
+import { addAnnouncmentService } from "services/admin/admin";
 
 
 export const getAllUsersAccounts = (query) => async (dispatch) => {
@@ -379,15 +379,34 @@ export const getTicketAllReplies = (ticketNumber) => async (dispatch) => {
 };
 
 
-export const addNotification = (msg) => async(dispatch) =>{
+export const addAnnouncment = (msg, toast) => async(dispatch) =>{
 	try {
 		dispatch({type: constants.ADD_NOTIFICATION_REQUEST})
 
-		const res = await addNotificationService(msg);
+		const res = await addAnnouncmentService(msg);
+		console.log('announcments', res)
+		if(res.data.success){
+			toast({
+				title: 'Announcment',
+				description: 'Announcment updated successfully!',
+				status: "success",
+				duration: 3000,
+				isClosable: true,
+				position: "top",
+			  });
+			dispatch({type: constants.ADD_NOTIFICATION_SUCCESS})
+		}
 
-		dispatch({type: constants.ADD_NOTIFICATION_SUCCESS})
 	} catch (err) {
 		dispatch({type: constants.ADD_NOTIFICATION_FAILED })
+		toast({
+			title: 'Request Failed',
+			description: err?.message,
+			status: "error",
+			duration: 3000,
+			isClosable: true,
+			position: "top",
+		  });
 		
 	}
 }

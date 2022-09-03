@@ -25,7 +25,7 @@ export const replyTicketService = (data) =>  axios.post(`/api/v1/admin/ticket/re
 export const getTicketAllRepliesService = (query) =>  axios.get(`/api/v1/admin/replies${query}`)
 export const updateNetworkerService = (data) =>  axios.patch(`/api/v1/admin/update-networker`,data);
 
-export const addNotificationService = (msg) =>  axios.patch(`/api/v1/admin/`,msg);
+export const addAnnouncmentService = (msg) =>  axios.patch(`/api/v1/user/message`,msg);
 
 
 
